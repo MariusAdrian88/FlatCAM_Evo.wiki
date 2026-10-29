@@ -6,6 +6,7 @@
 - [Tutorial: Single-Sided PCB](Tutorial-Single-Sided-PCB)
 - [Tutorial: Double-Sided PCB](Tutorial-Double-Sided-PCB)
 - [User Interface](User-Interface)
+  - [Beginner and Advanced mode](User-Interface#beginner-and-advanced-mode)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 - [Glossary](Glossary)
 - [FAQ and Troubleshooting](FAQ-and-Troubleshooting)

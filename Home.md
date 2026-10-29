@@ -35,6 +35,7 @@ FlatCAM Evo continues [FlatCAM](http://flatcam.org) by Juan Pablo Caram. It has 
 | If you are... | Read this |
 |---|---|
 | New to FlatCAM Evo | [Installation](Installation), then [Getting Started](Getting-Started) |
+| Missing a parameter in a panel | [Beginner and Advanced mode](User-Interface#beginner-and-advanced-mode): the default Beginner mode hides some parameters |
 | Ready to make a first board | [Tutorial: Single-Sided PCB](Tutorial-Single-Sided-PCB) |
 | Making a 2-sided board | [Tutorial: Double-Sided PCB](Tutorial-Double-Sided-PCB) |
 | Looking for a menu or a button | [User Interface](User-Interface) and [Keyboard Shortcuts](Keyboard-Shortcuts) |

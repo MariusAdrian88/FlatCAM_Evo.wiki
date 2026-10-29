@@ -98,6 +98,14 @@ For details, see [User Interface](User-Interface).
 
 > **Screenshot placeholder:** `images/Getting-Started-3.png` — the **Project** tab with one Gerber object selected and the **Properties** tab open.
 
+## Beginner mode
+
+FlatCAM Evo starts in **Beginner** mode. The plugin panels show only the main parameters, and some plugins set the hidden parameters to safe values. This is the correct mode for your first boards. The tutorials of this manual use it.
+
+Each panel has a level button next to its title. It shows **Beginner** in green or **Advanced** in red. Click it to see all the parameters of that panel. To change the level permanently, use **Application Level** in **Preferences > General**.
+
+For the full list of what Beginner mode hides, see [User Interface: Beginner and Advanced mode](User-Interface#beginner-and-advanced-mode).
+
 ## Common beginner mistakes
 
 - Use the right file for each layer. Copper, outline and drills are separate files.

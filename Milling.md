@@ -27,7 +27,7 @@ The plugin creates a CNCJob object. For a Geometry target, it can also create an
 
 Values are in mm, or inch in an inch project. Default values come from `defaults.py`. A dash (—) means that the value has no stored default.
 
-> **Beginner and Advanced mode:** Use the **Beginner** / **Advanced** button next to the title. Beginner mode hides the parameters marked "Advanced" below. The job ignores these options in Beginner mode, even when they are set.
+> **Beginner and Advanced mode:** Use the **Beginner** / **Advanced** button next to the title. Beginner mode hides the parameters marked "Advanced" below. Beginner mode does not reset them: the job uses the hidden values. If you changed an Advanced parameter, for example **Multi-Depth** or **Offset Type**, check it in Advanced mode before you make the job. See [Beginner and Advanced mode](User-Interface#beginner-and-advanced-mode).
 
 Some controls appear only for one target. Their names are marked **Geometry only** or **Excellon only**.
 

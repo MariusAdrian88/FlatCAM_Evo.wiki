@@ -2,6 +2,8 @@ This tutorial makes the machine code for both sides of a double-sided board. Fir
 
 Read [Tutorial Single-Sided PCB](Tutorial-Single-Sided-PCB) first. The steps for one side are the same.
 
+This tutorial uses **Beginner** mode, the default level. See [Beginner and Advanced mode](User-Interface#beginner-and-advanced-mode).
+
 ## The idea
 
 A double-sided board has copper on both sides. When you mill the bottom side, the board is turned over. The bottom layer must be mirrored so that it lines up with the top layer after the turn. The alignment holes and the pins of the machine keep the board at the same position after the turn.

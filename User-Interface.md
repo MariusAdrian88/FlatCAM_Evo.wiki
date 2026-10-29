@@ -414,6 +414,59 @@ Right-click on the 3D view.
 - **Toggle Grid**.
 - **Fit View**.
 
+## Beginner and Advanced mode
+
+FlatCAM Evo has 2 levels of use. **Beginner** mode is the default. It hides the less common parameters of the plugins and of the objects, so the panels are short. **Advanced** mode shows all the parameters.
+
+> **Screenshot placeholder:** `images/User-Interface-4.png` — the **Isolation** panel in Beginner mode and in Advanced mode, side by side, with the level button marked.
+
+### The level button
+
+Each plugin panel, each object panel in the **Properties** tab and each editor has a level button next to its title.
+
+- The button shows **Beginner** in green or **Advanced** in red.
+- Click the button to change the level of that panel only. The change is not saved.
+- The next time that you open the panel, it uses the level of the preferences again.
+
+### The permanent level
+
+1. Open **Edit > Preferences** (`Shift+P`).
+2. In the **General** tab, find **Application Level**.
+3. Select **Beginner** or **Advanced**.
+4. Click **Save**. No restart is necessary.
+5. Close the open plugin panels and open them again. The panels read the level when they open.
+
+See [Preferences: General](Preferences-General).
+
+### What Beginner mode changes
+
+Beginner mode hides controls. Some plugins also set the hidden controls to safe values. Other plugins keep the hidden values and use them in the job.
+
+| Panel | Beginner mode hides | Values that Beginner mode sets |
+|---|---|---|
+| [Isolation Routing](Isolation-Routing) | The tool add section, **Milling Type**, **Isolation Type**, **Rest Machining**, **Except**, **Selection** and the table context menu. | **Isolation Type** is **Full**. **Rest Machining**, **Except** and **Selected objects** are off. **Selection** is **All**. |
+| [Non-Copper Clearing](Non-Copper-Clearing) | The tool add section, **Operation**, **Milling Type**, **Offset**, **Rest Machining**. | **Operation** is **Clear**. **Milling Type** is **Climb**. **Offset** and **Rest Machining** are off. |
+| [Cutout](Cutout) | **Convex Shape**, **Search and Add**, **Pick from DB**, the gap **Type**, the **Automatic** / **Manual** choice, **Cut by Drilling**. | The gap type is **Bridge**. **Convex Shape** is off. The cutout is **Automatic**. |
+| [Drilling](Drilling) | **Multi-Depth**, **Dwell**, **Peck drilling**, **Drill slots**, **Offset Z**, **Start Z**, **End move X,Y**, spot drilling, job transform, hole areas, **Add objects**, exclusion areas. | The job does not use multi-depth, dwell, peck, spot drilling, slots, the job transform, the extra objects, the hole areas and the exclusion areas. |
+| [Milling](Milling) | **Multi-Depth**, **Offset Type**, **Job**, **Re-cut**, **Dwell**, **End move X,Y**, **Path optimization**, exclusion areas, the tool add section. | None. The job uses the hidden values. |
+| [Double-Sided](Double-Sided) | The **Mirror**, **Bounds** and **PCB Alignment** tools. | None. Beginner mode shows the 1-click **Generate** process. |
+| [Gerber Object](Gerber-Object) | The **Tools Table**, the aperture table check box and **Follow**. | — |
+| [Excellon Object](Excellon-Object) | 2 columns of the tool table, **Auto load from DB** and the table context menu. | — |
+| [CNCJob Object](CNCJob-Object) | **Display Annotation**. | — |
+
+> **Caution:** Milling, and some Drilling options (**Offset Z**, **Start Z**, **End move X,Y**, **Spindle direction**, **Fast Plunge**, **Fast Retract**), use the hidden values. If you changed them in Advanced mode, the job uses them in Beginner mode too. Check them in Advanced mode, or reset the preferences.
+
+### Tools in Beginner mode
+
+Beginner mode hides the tool add section of the plugins. You change the tool in the tool table:
+
+- **Isolation** and **NCC** fill the table with the diameters from the preferences. Double-click the **Diameter** cell to change it.
+- **Milling** uses the tools of the Geometry object. Double-click the diameter cell to change it.
+- **Drilling** uses the tools of the Excellon file.
+- **Cutout** shows the **Tool Dia** field.
+
+To add more tools, switch to Advanced mode. The `T` key adds a tool to a Geometry object only in Advanced mode.
+
 ## Keyboard focus
 
 Keys act on the canvas and on the objects. When a text field has the focus, the keys type text. Click the canvas before you use the shortcuts. See [Keyboard Shortcuts](Keyboard-Shortcuts).

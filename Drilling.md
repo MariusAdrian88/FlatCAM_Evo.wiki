@@ -26,7 +26,7 @@ The plugin creates a CNCJob object. See [CNCJob Object](CNCJob-Object) for what 
 
 Values are in mm, or inch in an inch project. Default values come from `defaults.py`. A dash (—) means that the value has no stored default.
 
-> **Beginner and Advanced mode:** Use the **Beginner** / **Advanced** button next to the title. Beginner mode hides the parameters marked "Advanced" below. In Beginner mode the job ignores these options, even when they are set. Examples: **Multi-Depth**, **Peck drilling**, **Spot drilling**, **Drill slots**, the job transform and the exclusion areas.
+> **Beginner and Advanced mode:** Use the **Beginner** / **Advanced** button next to the title. Beginner mode hides the parameters marked "Advanced" below. In Beginner mode the job ignores most of these options, even when they are set: **Multi-Depth**, **Dwell**, **Dwell at bottom**, **Peck drilling**, **Spot drilling**, **Drill slots**, the job transform, **Add objects**, the hole areas and the exclusion areas. The job still uses the hidden values of **Offset Z**, **Start Z**, **End move X,Y**, **Spindle direction**, **Fast Plunge** and **Fast Retract**. See [Beginner and Advanced mode](User-Interface#beginner-and-advanced-mode).
 
 ### Source Object
 

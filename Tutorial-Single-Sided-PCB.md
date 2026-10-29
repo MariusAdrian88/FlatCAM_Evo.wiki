@@ -10,6 +10,8 @@ This tutorial makes the machine code for a single-sided board. You load the copp
 
 FlatCAM Evo works in mm. Check the units of each file in the design software before you export it.
 
+This tutorial uses **Beginner** mode, the default level. Each panel must show **Beginner** in green on the level button next to its title. See [Beginner and Advanced mode](User-Interface#beginner-and-advanced-mode).
+
 > **Screenshot placeholder:** `images/Tutorial-Single-Sided-PCB-1.png` — the three input files in a file browser.
 
 ## Step 1: Load the copper layer
@@ -44,11 +46,13 @@ The isolation paths cut a narrow groove around each track and pad. The copper of
 
 1. Select the copper Gerber object in the **Project** tab.
 2. Click **Plugins > Isolation**. The **Isolation** panel opens in a new tab of the side panel.
-3. In the tool table, add a tool. Set the tool diameter to the diameter of your isolation tool. For a V-shape tool, set the tip diameter and the V-tip angle.
-4. Set **Cut Z** to the depth of the cut.
+3. The tool table shows the tool diameter from the preferences. Double-click the **Diameter** cell and type the diameter of your isolation tool.
+4. Select the tool row. In **Shape**, select the shape of your tool. For a V-shape tool, set **V-Tip Dia**, **V-Tip Angle** and **Cut Z**.
 5. Set **Passes** to 1 or more. Set **Overlap** for the next pass.
 6. Click **Generate Geometry**.
 7. A new Geometry object appears in the **Project** tab. Select it before you go to the next step.
+
+> **Note:** To add a second tool, switch the panel to **Advanced**. The tool add section is hidden in Beginner mode.
 
 > **Screenshot placeholder:** `images/Tutorial-Single-Sided-PCB-5.png` — the **Isolation** panel with one tool row and the **Generate Geometry** button.
 
@@ -69,8 +73,8 @@ The isolation paths cut a narrow groove around each track and pad. The copper of
 
 1. Select the Excellon object in the **Project** tab.
 2. Click **Plugins > Drilling** (`Alt+D`). The **Drilling** panel opens.
-3. Select the tools to drill. Set the cut depth for each tool.
-4. Set **Travel Z** (or **Over Z**), **Start Z** and the feed rates.
+3. Select the tools to drill. Set **Cut Z**, the depth of the hole, for each tool.
+4. Set **Travel Z**, **Feedrate Z** and **Spindle speed**.
 5. Select the **Preprocessor** of your machine.
 6. If your machine must stop to change the drill bit between tools, turn on the **Tool change Z** check box. Set the height in the field next to it. Set **Toolchange X-Y**.
 7. If the **Tool change Z** check box is off, all selected holes are drilled with the parameters of the first tool.
@@ -87,8 +91,10 @@ The cutout cuts the board from the stock along its outline. It can keep small ta
 3. Set the cutout tool diameter in **Tool Dia**.
 4. Set the cut depth in **Cut Z**. Set **Multi-Depth** if the board must be cut in several passes.
 5. Set **Margin**, the distance from the outline.
-6. To keep the board in place, add gaps in the **Gaps** section. The gap types are **Bridge**, **Thin** and **Mouse Bytes** (mouse bites).
+6. To keep the board in place, set the gaps in the **Gaps** section. Set **Size**, the length of each gap. In **Gaps**, select where the gaps go, for example **4**.
 7. Click **Generate Geometry**. A Geometry object appears.
+
+In Beginner mode the gaps are bridges. The other gap types (**Thin**, **Mouse Bytes**) are in Advanced mode. See [Cutout](Cutout).
 
 > **Screenshot placeholder:** `images/Tutorial-Single-Sided-PCB-9.png` — the **Cutout** panel with the **Gaps** section and the cut result on the canvas.
 
