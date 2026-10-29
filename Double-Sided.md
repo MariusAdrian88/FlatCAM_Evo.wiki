@@ -24,7 +24,8 @@ These steps use the Beginner mode.
 7. Keep **AutoAlign** and **Failsafe** ticked.
 8. Click **Generate**.
 9. Check the result on the canvas. The bottom layer is now mirrored. The alignment holes are in the Alignment Drills object.
-10. Make the CNC jobs and mill the top side first, then turn the board and mill the bottom side.
+10. Make all the CNC jobs of both sides from the synced objects. Save the G-code.
+11. Drill the alignment holes and mill the top side. Turn the board over on the pins and mill the bottom side.
 
 ## Parameters
 

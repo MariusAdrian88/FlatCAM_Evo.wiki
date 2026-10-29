@@ -1,17 +1,18 @@
-This tutorial makes the machine code for both sides of a double-sided board. You make the top side first. Then you use the **2-Sided** plugin to mirror the bottom layers, and add alignment holes. You turn the board over between the two sides.
+This tutorial makes the machine code for both sides of a double-sided board. First you sync the 2 sides with the **2-Sided** plugin. Then you prepare all the jobs. You start the machine only after all the G-code is ready.
 
 Read [Tutorial Single-Sided PCB](Tutorial-Single-Sided-PCB) first. The steps for one side are the same.
 
 ## The idea
 
-A double-sided board has copper on both sides. When you mill the bottom side, the board is turned over. The bottom layer must be mirrored so that it lines up with the top layer after the turn. The alignment holes are the reference points for the second side.
+A double-sided board has copper on both sides. When you mill the bottom side, the board is turned over. The bottom layer must be mirrored so that it lines up with the top layer after the turn. The alignment holes and the pins of the machine keep the board at the same position after the turn.
 
-The steps are:
+The order of the work is:
 
-1. Prepare the top side. Make the isolation, the drill paths and the CNC jobs.
-2. Mirror the bottom side with the **2-Sided** plugin. Create the alignment holes.
-3. Prepare the bottom side. Make the isolation and the CNC jobs from the mirrored objects.
-4. Mill the top side. Turn the board over. Mill the bottom side. Use the alignment holes.
+1. **Sync the boards.** Use the **2-Sided** plugin. It aligns the bottom layer and the drills to the top layer, mirrors the bottom layer and makes the alignment holes.
+2. **Prepare all the jobs.** Make the isolation, the copper clearing, the drill and the cutout jobs of both sides. Save all the G-code.
+3. **Cut the board.** Drill the alignment holes. Engrave and clear the top side. Turn the board over on the pins. Engrave and clear the bottom side. Cut the board out last.
+
+Do not make a job before you sync the boards. A job made from an object before the mirror does not follow the mirror. You must make it again.
 
 > **Screenshot placeholder:** `images/Tutorial-Double-Sided-PCB-1.png` — a diagram of the board turned over around the axis, with the alignment holes marked.
 
@@ -21,9 +22,11 @@ The steps are:
 - The Gerber outline (board edge).
 - The Excellon drill file (the drills of both sides).
 - The tool diameters of your tools. Include a tool for the alignment holes.
-- A plan for how you turn the board: the axis of the turn, and how you fix the board.
+- A plan for how you turn the board: left to right or top to bottom, and how you fix the board on the pins.
 
-## Step 1: Load the files
+## Part 1: Sync the boards
+
+### Step 1: Load the files
 
 1. Open the top copper with **File > Open > Open Gerber** (`Ctrl+G`).
 2. Open the bottom copper with the same command.
@@ -32,100 +35,108 @@ The steps are:
 
 > **Screenshot placeholder:** `images/Tutorial-Double-Sided-PCB-2.png` — the **Project** tab with the top, bottom, outline and Excellon objects.
 
-## Step 2: Prepare the top side
+### Step 2: Mirror the bottom side and make the alignment holes
 
-1. Make the isolation of the top copper. Use **Plugins > Isolation** and click **Generate Geometry**. See [Isolation Routing](Isolation-Routing).
-2. Make the CNC job of the isolation with **Plugins > Milling**. Click **Generate CNCJob object**. See [Milling](Milling).
-3. Drill the holes of the top side with **Plugins > Drilling** (`Alt+D`). Only drill the holes that you want to drill from the top. See [Drilling](Drilling).
+The **2-Sided** plugin does the sync in 1 operation. These steps use the **Beginner** view.
 
-Do not save the top side G-code yet. You save all the G-code after the second side is ready.
+1. Click **Plugins > 2-Sided PCB** (`Alt+U`). The panel opens in a new tab of the side panel. The tab shows the plugin name.
+2. In **Source Objects**, select the top copper in **Top**.
+3. Select the bottom copper in **Bottom**.
+4. Select the drill object in **Drills**.
+5. In **Type**, select the way you turn the board: **L-R** (left to right) or **T-B** (top to bottom).
+6. In **Alignment Drills**, turn on **Enable**.
+7. Set **Drill Dia** to the diameter of the alignment drill.
+8. Set **Offset**, the distance of the alignment holes from the board.
+9. Keep **Failsafe** and **AutoAlign** on.
+10. Click **Generate**.
 
-## Step 3: Mirror the bottom side with 2-Sided
+The plugin registers the bottom layer and the drills to the top layer. It mirrors the bottom layer in place. It puts the alignment holes in an Excellon object named **Alignment Drills**. The **Top** object and the drills are not mirrored. The full operation is 1 Undo step.
 
-The **2-Sided** plugin mirrors an object for the bottom side. It shows the bounds and the center of the selection.
+> **Screenshot placeholder:** `images/Tutorial-Double-Sided-PCB-3.png` — the **2-Sided** panel in the Beginner view with **Top**, **Bottom**, **Drills**, **Type** and the **Alignment Drills** section.
 
-1. Click **Plugins > 2-Sided** (`Alt+U`). The **2-Sided** panel opens in a new tab of the side panel.
-2. In **Target**, select the type of the object to mirror, for example **Gerber**.
-3. Select the bottom copper object as the source.
-4. In **Mirror Operation**, set **Axis** to **X** or **Y**. X mirrors the object vertically. Y mirrors it horizontally.
-5. In **Reference**, choose the reference of the mirror: **Point**, **Box** or **Snap**.
-   - **Point**: type the coordinates (x, y) of the point that the axis goes through, and click **Add**.
-   - **Box**: select a box object. Click **Calculate Bounds Values**. The center of its bounds is the reference.
-   - **Snap**: click **Pick hole**, then click a drill hole of the selected Excellon object on the canvas.
-6. Click **Mirror**. The mirrored object is created.
+> **Note:** For the mirror options of the **Advanced** view (axis, **Point**, **Box**, **Snap** reference, **PCB Alignment**), see [Double-Sided](Double-Sided).
 
-In the Beginner view, the **Source Objects** section has the lists **Top**, **Bottom** and **Drills**. Set **Type** to **L-R** or **T-B**, the way you turn the board.
+### Step 3: Check the sync
 
-> **Screenshot placeholder:** `images/Tutorial-Double-Sided-PCB-3.png` — the **2-Sided** panel with the **Source Object**, the axis and the **Reference** choices.
+1. Show the top copper, the mirrored bottom copper and the drills on the canvas.
+2. Check that the pads of the 2 layers and the drill holes are at the same positions.
+3. Check that the text on the bottom copper reads backwards.
+4. Check that the alignment holes are outside the copper.
+5. If the result is wrong, undo with `Ctrl+Z`. Change **Type** or the options and click **Generate** again.
 
-> **Note:** The axis and the reference must match the way you turn the board. Check the result with the outline.
+> **Screenshot placeholder:** `images/Tutorial-Double-Sided-PCB-4.png` — the top copper and the mirrored bottom copper plotted together, with the holes at the same positions and the alignment holes outside the board.
 
-### Check the mirror
+> **Note:** If **AutoAlign** stops because it finds too few matches, use [Align Objects](Align-Objects) to move the layers to the correct position first.
 
-1. Show the top copper and the mirrored bottom copper on the canvas.
-2. Check that the mirrored bottom copper lines up with the top copper when the board is turned over.
-3. If the holes do not line up, check the reference point and the axis. Undo with `Ctrl+Z` and try again.
+## Part 2: Prepare all the jobs
 
-> **Screenshot placeholder:** `images/Tutorial-Double-Sided-PCB-4.png` — the top copper and the mirrored bottom copper plotted together, with the holes at the same positions.
+Make all the jobs now, from the synced objects. Give each job a clear name, for example `board-top-iso` and `board-bot-iso`.
 
-## Step 4: Create the alignment holes
+### Step 4: Prepare the top side
 
-Alignment holes are drilled in the board before you mill. They are the reference for the second side.
+1. Make the isolation of the top copper with **Plugins > Isolation** (`Alt+I`). Click **Generate Geometry**. See [Isolation Routing](Isolation-Routing).
+2. If you want to remove the copper between the traces, use **Plugins > NCC** (`Alt+N`). See [Non-Copper Clearing](Non-Copper-Clearing).
+3. Make the CNC jobs of these geometries with **Plugins > Milling** (`Alt+M`). Click **Generate CNCJob object**. See [Milling](Milling).
 
-1. In the **Alignment Drills** section, turn on **Enable**.
-2. Set **Drill Dia** to the diameter of the alignment drill.
-3. Set **Offset**, the distance of the alignment holes from the objects.
-4. Click **Generate**. This makes the alignment holes.
-5. To add the holes to an existing Excellon object, turn on **Add to selected Excellon** and select the Excellon object first.
-6. In the Advanced view, use the **PCB Alignment** section. Type the hole coordinates in **Drill Coordinates**, for example `(x1, y1), (x2, y2)`. Then click **Create Excellon Object**.
+### Step 5: Prepare the bottom side
 
-> **Screenshot placeholder:** `images/Tutorial-Double-Sided-PCB-5.png` — the **Alignment Drills** section and the **PCB Alignment** section with the **Create Excellon Object** button.
+1. Select the mirrored bottom copper.
+2. Make its isolation with **Plugins > Isolation**.
+3. If you want, clear the copper with **Plugins > NCC**.
+4. Make the CNC jobs with **Plugins > Milling**.
 
-Use at least 2 alignment holes. Place them outside the copper, near the corners of the board.
+### Step 6: Prepare the drill jobs
 
-### Automatic alignment
+1. Make the drill job of the **Alignment Drills** object with **Plugins > Drilling** (`Alt+D`). See [Drilling](Drilling).
+2. Make the drill job of the board drills with **Plugins > Drilling**.
 
-If you turn on **AutoAlign**, FlatCAM Evo registers the bottom layer and the drills to the top layer by translation and rotation. The top layer stays fixed. Use this option only when the layers are close to the right position. Check the result on the canvas.
+The drills are not mirrored, so you drill them from the top side.
 
-> **Note:** For a board with wrong positions, use [Align Objects](Align-Objects). It moves an object to the points of another object.
+### Step 7: Prepare the cutout
 
-## Step 5: Prepare the bottom side
+1. Make the cutout of the outline with **Plugins > Cutout** (`Alt+X`). See [Cutout](Cutout).
+2. Make the CNC job of the cutout geometry with **Plugins > Milling**.
 
-1. Make the isolation of the mirrored bottom copper. Select the mirrored object and use **Plugins > Isolation**.
-2. Make the CNC job of the bottom isolation with **Plugins > Milling**.
-3. Drill the holes of the bottom side. Use the Excellon object for the holes that you want to drill from the bottom. Use **Plugins > Drilling**.
-4. Make the cutout with **Plugins > Cutout** if the board has one. See [Cutout](Cutout).
-5. Make the CNC jobs. Give each job a clear name, for example `board-top-isolation` and `board-bottom-isolation`.
+> **Screenshot placeholder:** `images/Tutorial-Double-Sided-PCB-5.png` — the CNCJob objects of both sides, the drills and the cutout in the **Project** tab.
 
-> **Screenshot placeholder:** `images/Tutorial-Double-Sided-PCB-6.png` — the CNCJob objects of both sides in the **Project** tab.
-
-## Step 6: Mill the top side
-
-1. Fix the board in the machine. Use the alignment holes for the pins of the machine.
-2. Mill the top isolation and the top drills.
-3. Do not mill the bottom side yet.
-
-## Step 7: Turn the board and mill the bottom side
-
-1. Turn the board around the axis that you chose in the **2-Sided** step. Keep the board on the same pins.
-2. Check that the alignment holes match the pins.
-3. Mill the bottom isolation and the bottom drills.
-4. Mill the cutout last.
-
-> **Screenshot placeholder:** `images/Tutorial-Double-Sided-PCB-7.png` — the board on the machine, turned over, with the alignment pins through the alignment holes.
-
-## Step 8: Save the G-code
+### Step 8: Save the G-code
 
 1. Select each CNCJob object.
 2. In the **Properties** tab, click **Save**.
-3. Save each job with a clear name. Keep the top and bottom jobs in separate folders if you want.
+3. Save each job with a clear name. Put a number in the name for the order of the work, for example `1-align-drills.nc`, `2-top-iso.nc`, `3-drills.nc`, `4-bot-iso.nc`, `5-cutout.nc`.
 4. Save the project with **File > Save > Save Project** (`Ctrl+S`).
+
+## Part 3: Cut the board
+
+Start the machine only after all the G-code is saved.
+
+### Step 9: Drill the alignment holes
+
+1. Fix the blank board on the machine bed.
+2. Set the zero of the machine. Do not change the zero until the board is finished.
+3. Run the alignment drill job. Drill through the board and into the spoil board.
+4. Put the pins in the holes.
+
+### Step 10: Cut the top side
+
+1. Run the top isolation job. Then run the top copper clearing job, if you have one.
+2. Run the drill job of the board drills.
+
+### Step 11: Turn the board and cut the bottom side
+
+1. Remove the board. Turn it over in the **Type** direction that you used in the **2-Sided** plugin.
+2. Put the board back on the pins. With **Failsafe** on, the board fits the pins in 1 direction only.
+3. Run the bottom isolation job. Then run the bottom copper clearing job, if you have one.
+4. Run the cutout job last.
+
+> **Screenshot placeholder:** `images/Tutorial-Double-Sided-PCB-6.png` — the board on the machine, turned over, with the alignment pins through the alignment holes.
 
 ## Check before you cut
 
-- Check the axis of the mirror against the way you turn the board.
-- Check the alignment holes on the canvas. They must be inside the board.
+- Check that **Type** matches the way you turn the board.
 - Check that the bottom copper is mirrored. The text on the bottom copper must read backwards on the canvas.
+- Check that all the jobs were made after the sync.
+- Check the alignment holes on the canvas. They must be outside the copper.
 - Use a test board first. Check the alignment after the first side.
 
 ## See also
@@ -134,6 +145,7 @@ If you turn on **AutoAlign**, FlatCAM Evo registers the bottom layer and the dri
 - [Double-Sided](Double-Sided)
 - [Align Objects](Align-Objects)
 - [Isolation Routing](Isolation-Routing)
+- [Non-Copper Clearing](Non-Copper-Clearing)
 - [Drilling](Drilling)
 - [Milling](Milling)
 - [Cutout](Cutout)
