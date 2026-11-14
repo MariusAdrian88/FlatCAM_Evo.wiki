@@ -53,11 +53,12 @@ These controls hold the values of the selected tool. Each tool keeps its own set
 | **Operation** (radio) | **Clear**: the regular copper clearing. **Isolation**: the clearing must always be complete. If the isolation fails, the copper clearing fails too. | **Clear** |
 | **Milling Type** (radio) | **Climb**: best for precision milling and to reduce tool usage. **Conventional**: useful when there is no backlash compensation. Enabled only for **Operation** **Isolation**. | **Climb** |
 | **Overlap** | How much (percentage) of the tool width each pass overlaps the previous pass. Lower values are faster. Higher values give more paths and a slower job. Raise it if areas are not cleared. | 40 % |
-| **Method** (combo box) | The algorithm for the copper clearing. See the choices below. | **Seed** |
+| **Method** (combo box) | The algorithm for the copper clearing. See the choices below. | **Standard** (`tools_ncc_method`) |
 | **Margin** | The bounding box margin. | 1.0 |
 | **Connect** | When checked, the lines between the resulting segments are drawn to reduce tool lifts. | On |
 | **Contour** | When checked, the tool cuts around the perimeter of the polygon to trim rough edges. | On |
-| **Final cleanup** | After clearing, the smallest selected tool with this option on clears the reachable residual copper. It may cross cleared areas. It keeps the copper clearance and the clearing boundary. | Off |
+| **Direction** (radio) | The cut direction of the clearing passes: **None**, **Climb** or **Conv**. Climb is the wall on the right of the tool, with an M3 spindle. See [Direction](#direction). Disabled for **Operation** **Isolation**. | **None** (`tools_ncc_clear_milling`) |
+| **Final cleanup** | After clearing, the next smallest selected tool with this option on clears the reachable residual copper. It may cross cleared areas. It keeps the copper clearance and the clearing boundary. See [Final cleanup](#final-cleanup). | Off |
 | **Offset** | When checked, an offset is added to the copper features. The clearing finishes at this distance from the copper. | Off |
 | Offset value (field) | The offset distance, in mm, or inch in an inch project. Shown and used only when **Offset** is checked. | 0.0 |
 | **Apply parameters to all tools** (button) | Copies the values in the form to all the tools in the table. | - |
@@ -68,8 +69,9 @@ These controls hold the values of the selected tool. Each tool keeps its own set
 - **Seed**: an outward clearing from a seed point.
 - **Lines**: parallel lines.
 - **Combo**: tries **Lines** first. If it fails, it tries **Seed**, then **Standard**.
+- **Crosshatch**: two families of parallel lines, at 90 degrees from each other. The **Angle** field sets the direction of the first family. It is shown only for this method.
 
-**Operation** notes: with **Isolation**, the **Overlap**, **Method**, **Margin**, **Connect**, **Contour**, **Final cleanup** and **Offset** controls are disabled. Only **Milling Type** is active.
+**Operation** notes: with **Isolation**, the **Overlap**, **Method**, **Margin**, **Connect**, **Contour**, **Direction**, **Final cleanup** and **Offset** controls are disabled. Only **Milling Type** is active.
 
 ### Common Parameters
 
@@ -78,8 +80,9 @@ These values apply to all the tools.
 | Parameter | Description | Default |
 |---|---|---|
 | **Rest Machining** | When checked, the copper is processed from the biggest selected tool. What the tool cannot clear goes to the next smaller tool. The **Tool order** is then set to **Reverse** and cannot be changed. The rest machining has its own margin, connect, contour and offset controls. | Off |
-| Rest **Margin**, **Connect**, **Contour**, **Offset** | The same meaning as above. They replace the normal controls while **Rest Machining** is on. | - |
-| **Selection** (combo box) | The area to clear. **Itself**: the area is the object itself. **Area Selection**: draw the area on the canvas with left clicks. **Reference Object**: the area of another object. | **Itself** |
+| Rest **Margin**, **Offset** | The same meaning as above. They replace the normal controls while **Rest Machining** is on. | - |
+| Rest **Connect**, **Contour** | They apply to all the rows. When you click one, its value is written into every row of the Tools Table. The rest machining then uses the **Connect** and **Contour** of each tool row, not one panel value. | - |
+| **Selection** (combo box) | The area to clear. **Itself**: the area is the object itself. **Area Selection**: draw the area on the canvas with left clicks. **Reference Object**: the area of another object. **Polygon Selection**: pick the copper-free regions with the mouse. | **Itself** |
 | **Type** (combo box, for **Reference Object**) | The type of the reference: **Gerber**, **Excellon** or **Geometry**. | **Gerber** |
 | Reference object combo box | The object whose area is cleared. Shown for **Reference Object**. | - |
 | **Shape** (for **Area Selection**) | **Square**: a rectangle. **Polygon**: a polygon drawn with clicks. | **Square** |
@@ -89,7 +92,7 @@ These values apply to all the tools.
 
 | Parameter | Description | Default |
 |---|---|---|
-| **Use exclusion areas** | When checked, the exclusion zones are removed from the area to clear, for **Generate** and **Preview**. | — |
+| **Use exclusion areas** | When checked, the exclusion zones are removed from the area to clear, for **Generate** and **Preview**. The tool keeps its radius away from the zones. The zones are not saved with the project. | — |
 | **Shape** (radio) | The shape used to draw an exclusion zone: **Square** or **Polygon**. | — |
 | **Zones** | The number of exclusion zones drawn. A read-only count. | 0 |
 | **Add area** | Draws exclusion zones on the canvas. Left click to draw. Right click or Escape to finish. | - |
@@ -126,13 +129,48 @@ The V-tip values of a V tool (tip diameter and tip angle) come from [Preferences
 
 `diameter = V-Tip Dia + 2 x |Cut Z| x tan(V-Tip Angle / 2)`
 
+### Direction
+
+**Direction** sets the cut direction of the clearing passes. **None** keeps the direction of the algorithm. **Climb** cuts with the wall on the right of the tool, for a spindle that turns clockwise (M3). **Conv** (conventional) is the opposite: the wall is on the left. Note these points:
+
+- **Lines** and **Crosshatch** scan lines are not oriented. Only their contour and gap rings follow the direction. The **Laser_lines** method is not oriented.
+- With a direction, the G-code keeps the path direction. A multi-depth open path is not reversed between the depths. The tool retracts at the end of the path, goes back to the start, and plunges again.
+- A closed ring keeps its direction at every depth.
+- Rings around the outer boundary of the area turn counter-clockwise for **Climb**. Rings around islands and holes turn clockwise. **Conv** is the opposite.
+- The Tcl option is `-clear_milling`.
+
+> **Screenshot placeholder:** `images/Non-Copper-Clearing-3.png` - the **Direction** radio in the parameters of the selected tool, with **Climb** selected.
+
+### Polygon Selection
+
+Set **Selection** to **Polygon Selection**. Then click **Generate Geometry**, and click in the canvas:
+
+1. Left click on a copper-free region to pick it. Left click again on the same region to remove it.
+2. Right click or press Enter to start the clearing.
+3. Press Escape to cancel.
+
+The **Margin**, **Offset** and exclusion areas apply as for the other modes. The Tcl option is `-single x,y`.
+
+> **Screenshot placeholder:** `images/Non-Copper-Clearing-4.png` - copper-free regions picked on the canvas in **Polygon Selection**.
+
 ### Rest Machining and the tool order
 
 With **Rest Machining**, each tool processes only what the bigger tool did not reach. The order is forced to **Reverse**. When you clear **Rest Machining**, the order goes back to the value it had before.
 
+Each tool uses its own **Connect** and **Contour** from its row in the Tools Table. The rest **Connect** and **Contour** boxes in the Common Parameters write their value into all the rows when you click them.
+
 ### Final cleanup
 
-**Final cleanup** uses only the smallest selected tool that has this option on. Use it to remove copper that the normal passes did not reach. It does not change the copper clearance.
+**Final cleanup** removes copper that the normal passes did not reach. It does not change the copper clearance. It follows the same rules as the final cleanup of [Paint](Paint):
+
+- It uses the next smallest tool that has a diameter above zero and a free area left after the copper is removed. It does not stop at the smallest tool if that tool has no free area.
+- The cutter stays inside the free area. The plugin makes the area smaller by the cutter radius once.
+- The border is cut first when **Connect** of the tool is off.
+- The message "Final cleanup finished. Some residual copper could not be cleared with this tool." shows only for real stock. A corner residue of a round tool gives no message. Stock that holds a disc of 10 % of the tool diameter is real stock.
+
+### The incomplete warning
+
+After the last tool, the plugin checks the copper that is left. If the left area holds a disc of 10 % of the diameter of the last tool, the plugin shows "Some areas were not cleared with these tools." The result is still created. Use a smaller tool, **Rest Machining** or **Final cleanup**. After a final cleanup, only the message of the final cleanup shows.
 
 ### Beginner Mode
 
@@ -147,7 +185,7 @@ Switch back to Advanced Mode before you change these values again. The level but
 
 ### Tcl
 
-The Tcl command is `ncc` (also `ncc_clear`). See [Tcl Command Reference](Tcl-Command-Reference).
+The Tcl command is `ncc` (also `ncc_clear`). It runs the same clearing as the plugin, but it uses only its own arguments and the NCC preferences. It does not read the panel or the Tools Table. The options `-single x,y`, `-clear_milling none|climb|conv` and `-exclude` are available. See [Tcl Command Reference](Tcl-Command-Reference).
 
 ### Limits
 

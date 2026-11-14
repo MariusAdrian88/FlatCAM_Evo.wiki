@@ -54,7 +54,8 @@ These controls hold the values of the selected tool. Each tool keeps its own set
 | **Method** (combo box) | The algorithm for painting. See the choices below. | **Standard** |
 | **Connect** | When checked, the lines between the resulting segments are drawn to reduce tool lifts. | On |
 | **Contour** | When checked, the tool cuts around the perimeter of the polygon to trim rough edges. | On |
-| **Final paint** | After painting, the smallest selected tool with this option on paints the reachable gaps. It may overlap previous passes. It keeps the whole tool inside the selected boundary and margins. | Off |
+| **Direction** (radio) | The cut direction of the painting passes: **None**, **Climb** or **Conv**. Climb is the wall on the right of the tool, with an M3 spindle. See [Direction](#direction). | **None** (`tools_paint_clear_milling`) |
+| **Final paint** | After painting, the next smallest selected tool with this option on paints the reachable gaps. It may overlap previous passes. It keeps the whole tool inside the selected boundary and margins. | Off |
 | **Apply parameters to all tools** (button) | Copies the values in the form to all the tools in the table. | - |
 
 **Method** choices:
@@ -64,6 +65,7 @@ These controls hold the values of the selected tool. Each tool keeps its own set
 - **Lines**: parallel lines.
 - **Laser_lines**: lines that follow the traces. Only for Gerber objects. The choice is disabled in the combo box.
 - **Combo**: tries **Lines** first. If it fails, it tries **Seed**, then **Standard**.
+- **Crosshatch**: two families of parallel lines, at 90 degrees from each other. The **Angle** field sets the direction of the first family. It is shown only for this method.
 
 ### Common Parameters
 
@@ -79,7 +81,21 @@ These values apply to all the tools.
 | **Shape** (for **Area Selection**) | **Square**: a rectangle. **Polygon**: a polygon drawn with clicks. | **Square** |
 | **Check validity** | When checked, the tool diameters are checked against the smallest gap between the copper features of a Gerber source object. The run stops if no selected tool fits. It only warns if some tools are too big. | Off |
 
-In **Polygon Selection**, left click adds or removes a polygon. Hold CTRL or SHIFT to add several areas in **Area Selection**.
+In **Polygon Selection**, left click adds or removes a polygon. Right click or Enter starts the painting. Escape cancels. Hold CTRL or SHIFT to add several areas in **Area Selection**.
+
+### Exclusion areas
+
+The Paint panel has the same **Exclusion areas** section as [Non-Copper Clearing](Non-Copper-Clearing). The cutter never enters an exclusion zone.
+
+| Parameter | Description | Default |
+|---|---|---|
+| **Use exclusion areas** | When checked, the exclusion zones are removed from the area to paint, for **Generate Geometry** and **Preview**. The cutter keeps its radius away from the zones, so no path touches a zone. The zones are not saved with the project. | Off |
+| **Shape** (radio) | The shape used to draw an exclusion zone: **Square** or **Polygon**. | - |
+| **Zones** | The number of exclusion zones drawn. A read-only count. | 0 |
+| **Add area** | Draws exclusion zones on the canvas. Left click to draw. Right click or Escape to finish. | - |
+| **Delete all** | Removes all the exclusion zones. | - |
+
+> **Screenshot placeholder:** `images/Paint-3.png` - the **Exclusion areas** section of the Paint panel, with a zone drawn on the canvas.
 
 ### Buttons
 
@@ -118,9 +134,22 @@ The **Tool Dia** tooltip says that the diameter of a V tool is calculated from t
 
 With **Rest Machining**, each tool paints only what the bigger tool did not reach. Use it with several tools of different sizes. The tool order is forced to **Reverse**.
 
+### Direction
+
+**Direction** sets the cut direction of the painting passes. **None** keeps the direction of the algorithm. **Climb** cuts with the wall on the right of the tool, for a spindle that turns clockwise (M3). **Conv** (conventional) is the opposite: the wall is on the left. Note these points:
+
+- **Lines** and **Crosshatch** scan lines are not oriented. Only their contour and gap rings follow the direction. **Laser_lines** is not oriented.
+- With a direction, the G-code keeps the path direction. A multi-depth open path is not reversed between the depths. The tool retracts at the end of the path, goes back to the start, and plunges again.
+- Rings around the outer boundary of the area turn counter-clockwise for **Climb**. Rings around islands and holes turn clockwise. **Conv** is the opposite.
+- The Tcl option is `-clear_milling`.
+
 ### Final paint
 
-**Final paint** uses only the smallest selected tool that has this option on. It paints gaps that the normal passes did not reach. It may overlap the earlier passes.
+**Final paint** paints gaps that the normal passes did not reach. It uses the next smallest tool that has a free area left. It may overlap the earlier passes. The cutter stays inside the free area. The border is cut first when **Connect** of the tool is off.
+
+### The incomplete warning
+
+After the last tool, the plugin checks the stock that is left. If it holds a disc of 10 % of the diameter of the last tool, the plugin shows "Some areas were not cleared with these tools." The result is still created. A corner residue of a round tool gives no warning. After a final paint, only the message of the final paint shows.
 
 ### Gerber and laser lines
 
@@ -132,7 +161,7 @@ Beginner Mode hides these controls: the **Add from DB** section, **Rest Machinin
 
 ### Tcl
 
-The Tcl command is `paint`. See [Tcl Command Reference](Tcl-Command-Reference).
+The Tcl command is `paint`. It uses only its own arguments and the Paint preferences. It never uses the exclusion areas of the panel. The options `-exclude <object name>` and `-clear_milling none|climb|conv` are available. See [Tcl Command Reference](Tcl-Command-Reference).
 
 ## See also
 

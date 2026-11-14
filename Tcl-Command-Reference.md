@@ -747,7 +747,7 @@ isolate gerber_top,gerber_bottom -dia 0.1 -pad_passes 2 -except_obj keep_out
 
 Class `TclCommandPaint` · Source `tclCommands/TclCommandPaint.py`
 
-Paints the polygons of the specified object. The tool covers each polygon with toolpaths. By default, all polygons are painted. Use only one of `-single`, `-ref` (or `-box`) or `-area` to limit the selection.
+Paints the polygons of the specified object. The tool covers each polygon with toolpaths. The command uses only its own arguments and the `tools_paint_*` preferences. By default, all polygons are painted. Use only one of `-single`, `-ref` (or `-box`) or `-area` to limit the selection.
 
 **Aliases:** `paint`
 
@@ -760,13 +760,16 @@ Paints the polygons of the specified object. The tool covers each polygon with t
 | `overlap` | Option (`-overlap`) | float | no | `tools_paint_overlap` | Overlap of each pass over the previous pass, as a percentage of the tool diameter. Range 0 to less than 100. Example: `-overlap 25` is 25 percent. |
 | `order` | Option (`-order`) | str | no | `tools_paint_order` | Order of the tools. `no` uses the given order. `fwd` sorts from smallest to largest. `rev` sorts from largest to smallest. The values 0, 1 and 2 are also accepted for `no`, `fwd` and `rev`. |
 | `offset` | Option (`-offset`) | float | no | `tools_paint_offset` | Distance from the polygon border where painting starts. Must be a finite number. |
-| `method` | Option (`-method`) | str | no | `tools_paint_method` | Painting algorithm: `standard`, `seed`, `lines`, `laser_lines` or `combo`. |
+| `method` | Option (`-method`) | str | no | `tools_paint_method` | Painting algorithm: `standard`, `seed`, `lines`, `laser_lines`, `combo` or `crosshatch`. |
+| `angle` | Option (`-angle`) | float | no | `tools_paint_crosshatch_angle` | Direction of the first family of lines of the `crosshatch` method, in degrees. Ignored, with a warning, for another method. |
 | `connect` | Option (`-connect`) | bool | no | `tools_paint_connect` | `1` draws lines that connect the paths to minimize tool lifts. `0` does not. |
 | `contour` | Option (`-contour`) | bool | no | `tools_paint_contour` | `1` cuts around the perimeter of the painting. `0` does not. |
 | `rest` | Option (`-rest`) | bool | no | `tools_paint_rest` | `1` uses rest machining. `0` does not. |
 | `rest_offset` | Option (`-rest_offset`) | float | no | `tools_paint_rest_offset` (fallback 0.0) | Distance from the polygon border kept by rest machining. |
 | `simplification` | Option (`-simplification`) | float | no | `tools_paint_simplification` | Tolerance for simplifying the toolpaths, in the units of the object. Must be 0 or more. The preference is in mm. With inch units it is converted. |
-| `final_cleanup` | Option (`-final_cleanup`) | bool | no | `tools_paint_final_cleanup` | `1` paints the reachable gaps after painting, with the smallest tool. `0` does not. |
+| `final_cleanup` | Option (`-final_cleanup`) | bool | no | `tools_paint_final_cleanup` | `1` paints the reachable gaps after painting, with the next smallest tool that has a domain left. `0` does not. |
+| `clear_milling` | Option (`-clear_milling`) | str | no | `tools_paint_clear_milling` (`none`) | Cut direction of the painting passes: `none`, `climb` or `conv`. Climb is the wall on the right with an M3 spindle. The `lines`, `crosshatch` and `laser_lines` scan lines are not oriented. Another value is an error. |
+| `exclude` | Option (`-exclude`) | str | no | — | Name of a Geometry or Gerber object. Its polygons are never painted: the cutter keeps its radius away from them. A Geometry object with only lines is rejected. The command never uses the exclusion areas of the panel. |
 | `all` | Option (`-all`), value optional | flag | no | — | Compatibility flag. A bare `-all` is accepted. Its value is ignored, even `0`. It does not override `-single`, `-ref`, `-box` or `-area`. |
 | `ref` | Option (`-ref`) | str | no | — | Name of the object used as the paint reference. Do not use it together with `-box`. |
 | `box` | Option (`-box`) | str | no | — | Same as `-ref`. Kept for backward compatibility. |
@@ -781,13 +784,15 @@ paint obj_name -tooldia 0.3 -offset 0.1 -method 'seed' -all
 paint obj_name -tooldia 0.3 -offset 0.1 -method 'seed' -single 3.3,2.0
 paint obj_name -tooldia 1,0.3 -rest 1 -rest_offset 0.05 -area 0,0,20,10
 paint obj_name -tooldia 0.3 -ref ref_obj_name -final_cleanup 1 -simplification 0.005
+paint obj_name -tooldia 0.3 -exclude keep_out
+paint obj_name -tooldia 0.3 -clear_milling climb -method 'seed'
 ```
 
 ### `ncc_clear`
 
 Class `TclCommandCopperClear` · Source `tclCommands/TclCommandCopperClear.py`
 
-Clears excess copper in polygons. It works as a negative Paint. Use one of `-all`, `-box` or `-area` to select the area to clear.
+Clears excess copper in polygons. It works as a negative Paint. It runs the same clearing as the NCC plugin, but it uses only its own arguments and the `tools_ncc_*` preferences. It does not read the NCC panel or its Tools Table. Use exactly one of `-all`, `-box` (or `-ref`), `-area` or `-single` to select the area to clear.
 
 **Aliases:** `ncc_clear`, `ncc`
 
@@ -800,18 +805,22 @@ Clears excess copper in polygons. It works as a negative Paint. Use one of `-all
 | `overlap` | Option (`-overlap`) | float | no | `tools_ncc_overlap` | Overlap of each pass over the previous pass, as a percentage of the tool diameter. Range 0 to less than 100. |
 | `order` | Option (`-order`) | str | no | — | Order of the tools. `no` uses the given order. `fwd` sorts from smallest to largest. `rev` sorts from largest to smallest. The values 0, 1 and 2 are also accepted. |
 | `margin` | Option (`-margin`) | float | no | `tools_ncc_margin` | Bounding box margin. Must be a finite number. |
-| `method` | Option (`-method`) | str | no | `tools_ncc_method` | Algorithm for copper clearing: `standard`, `seed`, `lines` or `combo`. |
+| `method` | Option (`-method`) | str | no | `tools_ncc_method` | Algorithm for copper clearing: `standard`, `seed`, `lines`, `combo` or `crosshatch`. |
+| `angle` | Option (`-angle`) | float | no | `tools_ncc_crosshatch_angle` | Direction of the first family of lines of the `crosshatch` method, in degrees. Ignored, with a warning, for another method. |
 | `connect` | Option (`-connect`) | bool | no | `tools_ncc_connect` | `1` draws lines that connect the paths to minimize tool lifts. `0` does not. |
 | `contour` | Option (`-contour`) | bool | no | `tools_ncc_contour` | `1` cuts around the perimeter of the cleared area. `0` does not. |
 | `offset` | Option (`-offset`) | float | no | from preferences (Offset preferences) | Clearing finishes at this distance from the copper features. Must be 0 or more. Without it, the Offset preferences apply. |
-| `rest` | Option (`-rest`) | bool | no | `tools_ncc_rest` | `1` uses rest machining. `0` does not. |
-| `all` | Option (`-all`), value optional | flag | no | — | Clears the whole object. A bare `-all` or `-all 1` selects this mode. `-all 0` does not. Give exactly one mode: `-all`, `-box` or `-area`. |
-| `box` | Option (`-box`) | str | no | — | Name of the reference object. Requires a value. Give exactly one mode: `-all`, `-box` or `-area`. |
+| `rest` | Option (`-rest`) | bool | no | `tools_ncc_rest` | `1` uses rest machining. `0` does not. Every tool gets the `-connect` and `-contour` values of the command. |
+| `all` | Option (`-all`), value optional | flag | no | — | Clears the whole object. A bare `-all` or `-all 1` selects this mode. `-all 0` does not. Give exactly one mode: `-all`, `-box`, `-area` or `-single`. |
+| `box` | Option (`-box`) | str | no | — | Name of the reference object. Requires a value. Give exactly one mode: `-all`, `-box`, `-area` or `-single`. |
+| `ref` | Option (`-ref`) | str | no | — | Same as `-box`. Do not use both. |
 | `area` | Option (`-area`) | str | no | — | Rectangle to clear as `xmin,ymin,xmax,ymax`, in application units, with no spaces. `xmin` must be less than `xmax`. `ymin` must be less than `ymax`. |
+| `single` | Option (`-single`) | str | no | — | Point `x,y` in application units, with no spaces. Clears the copper-free region that contains the point, as a click in Polygon Selection. Give exactly one mode: `-all`, `-box`, `-area` or `-single`. |
 | `exclude` | Option (`-exclude`) | str | no | — | Name of a Geometry or Gerber object. Its polygons are never cleared. An object with no polygons is rejected. |
 | `iso_tooldia` | Option (`-iso_tooldia`) | str | no | — | Comma separated diameters of isolation tools. Gerber source object only. Without it, no isolation is generated. A diameter cannot be in both `-tooldia` and `-iso_tooldia`. |
 | `milling_type` | Option (`-milling_type`) | str | no | — | `cl` (climb) or `cv` (conventional). Used only with `-iso_tooldia`. Without it, the command fails. |
-| `final_cleanup` | Option (`-final_cleanup`) | bool | no | from preferences | `1` removes the residual copper with the smallest tool after clearing. `0` does not. |
+| `final_cleanup` | Option (`-final_cleanup`) | bool | no | from preferences | `1` removes the residual copper after clearing, with the next smallest tool that has a domain left. It follows the rules of Paint. `0` does not. |
+| `clear_milling` | Option (`-clear_milling`) | str | no | `tools_ncc_clear_milling` (`none`) | Cut direction of the clearing passes: `none`, `climb` or `conv`. Climb is the wall on the right with an M3 spindle. The `lines` and `crosshatch` scan lines are not oriented. Another value is an error. |
 | `simplification` | Option (`-simplification`) | float | no | — | Maximum deviation allowed when simplifying the toolpaths, in application units. `0` disables it. Must be 0 or more. |
 | `plot` | Option (`-plot`) | bool | no | 0 | `1` plots the resulting object. `0` does not. |
 | `outname` | Option (`-outname`) | str | no | `<name>_ncc`, or `<name>_ncc_rm` with rest machining | Name of the resulting Geometry object. No spaces. |
@@ -821,6 +830,8 @@ Clears excess copper in polygons. It works as a negative Paint. Use one of `-all
 ```tcl
 ncc obj_name -tooldia 0.3,1 -overlap 10 -margin 1.0 -method 'lines' -all
 ncc gerber_name -tooldia 0.5 -iso_tooldia 0.2,0.1 -milling_type cl -area 0,0,50,30 -exclude keep_out -simplification 0.01 -plot 1
+ncc gerber_name -tooldia 1,0.3 -rest 1 -final_cleanup 1 -clear_milling climb -all
+ncc gerber_name -tooldia 0.3 -single 12.5,4.0
 ```
 
 ### `follow`
