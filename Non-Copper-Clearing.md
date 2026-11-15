@@ -90,13 +90,22 @@ These values apply to all the tools.
 
 ### Exclusion areas
 
+The exclusion zones belong to the source object (the Gerber or Geometry object in the **Object** box), not to the plugin:
+
+- The zones are saved with the project. Copy and Join keep them. Panelize does not copy them.
+- The zones move with the object: move, scale, mirror, rotate, skew, a units change and the undo of a transform.
+- With **All selected objects**, **Add area** and **Delete all** act on every selected object, and the job uses the zones of all of them.
+- Each add and each delete is 1 undo step.
+- The zones of the source are on the canvas only while the panel shows that object. **Reset** keeps the zones. Closing the panel or opening another plugin takes them off the canvas.
+- The Geometry object that the job makes keeps a copy of the zones that the job used and always shows them. When you delete that object, its zones are deleted too. A later change of the source zones does not change it.
+
 | Parameter | Description | Default |
 |---|---|---|
-| **Use exclusion areas** | When checked, the exclusion zones are removed from the area to clear, for **Generate** and **Preview**. The tool keeps its radius away from the zones. The zones are not saved with the project. | — |
+| **Use exclusion areas** | When checked, the exclusion zones of the source object are removed from the area to clear, for **Generate** and **Preview**. The tool keeps its radius away from the zones. | — |
 | **Shape** (radio) | The shape used to draw an exclusion zone: **Square** or **Polygon**. | — |
-| **Zones** | The number of exclusion zones drawn. A read-only count. | 0 |
-| **Add area** | Draws exclusion zones on the canvas. Left click to draw. Right click or Escape to finish. | - |
-| **Delete all** | Removes all the exclusion zones. | - |
+| **Zones** | The number of exclusion zones of the selected object. A read-only count. | 0 |
+| **Add area** | Draws exclusion zones on the canvas and adds them to the selected object. Left click to draw. Right click or Escape to finish. | - |
+| **Delete all** | Removes all the exclusion zones of the selected object. | - |
 
 ### Buttons
 
@@ -185,7 +194,7 @@ Switch back to Advanced Mode before you change these values again. The level but
 
 ### Tcl
 
-The Tcl command is `ncc` (also `ncc_clear`). It runs the same clearing as the plugin, but it uses only its own arguments and the NCC preferences. It does not read the panel or the Tools Table. The options `-single x,y`, `-clear_milling none|climb|conv` and `-exclude` are available. See [Tcl Command Reference](Tcl-Command-Reference).
+The Tcl command is `ncc` (also `ncc_clear`). It runs the same clearing as the plugin, but it uses only its own arguments and the NCC preferences. It does not read the panel or the Tools Table. It uses the exclusion zones stored on the object. The polygons of `-exclude` are added to them for that run only, and the object does not change. The options `-single x,y`, `-clear_milling none|climb|conv` and `-exclude` are available. See [Tcl Command Reference](Tcl-Command-Reference).
 
 ### Limits
 

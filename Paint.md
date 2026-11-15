@@ -85,15 +85,15 @@ In **Polygon Selection**, left click adds or removes a polygon. Right click or E
 
 ### Exclusion areas
 
-The Paint panel has the same **Exclusion areas** section as [Non-Copper Clearing](Non-Copper-Clearing). The cutter never enters an exclusion zone.
+The Paint panel has the same **Exclusion areas** section as [Non-Copper Clearing](Non-Copper-Clearing). The cutter never enters an exclusion zone. The zones belong to the source object, not to the plugin: they are saved with the project, move with the object, and the Geometry object that the job makes keeps a copy of them. See [Non-Copper Clearing](Non-Copper-Clearing) for the full rules. With **All selected objects** (not in **Polygon Selection**), **Add area** and **Delete all** act on every selected object.
 
 | Parameter | Description | Default |
 |---|---|---|
-| **Use exclusion areas** | When checked, the exclusion zones are removed from the area to paint, for **Generate Geometry** and **Preview**. The cutter keeps its radius away from the zones, so no path touches a zone. The zones are not saved with the project. | Off |
+| **Use exclusion areas** | When checked, the exclusion zones of the source object are removed from the area to paint, for **Generate Geometry** and **Preview**. The cutter keeps its radius away from the zones, so no path touches a zone. | Off |
 | **Shape** (radio) | The shape used to draw an exclusion zone: **Square** or **Polygon**. | - |
-| **Zones** | The number of exclusion zones drawn. A read-only count. | 0 |
-| **Add area** | Draws exclusion zones on the canvas. Left click to draw. Right click or Escape to finish. | - |
-| **Delete all** | Removes all the exclusion zones. | - |
+| **Zones** | The number of exclusion zones of the selected object. A read-only count. | 0 |
+| **Add area** | Draws exclusion zones on the canvas and adds them to the selected object. Left click to draw. Right click or Escape to finish. | - |
+| **Delete all** | Removes all the exclusion zones of the selected object. | - |
 
 > **Screenshot placeholder:** `images/Paint-3.png` - the **Exclusion areas** section of the Paint panel, with a zone drawn on the canvas.
 
@@ -161,7 +161,7 @@ Beginner Mode hides these controls: the **Add from DB** section, **Rest Machinin
 
 ### Tcl
 
-The Tcl command is `paint`. It uses only its own arguments and the Paint preferences. It never uses the exclusion areas of the panel. The options `-exclude <object name>` and `-clear_milling none|climb|conv` are available. See [Tcl Command Reference](Tcl-Command-Reference).
+The Tcl command is `paint`. It uses only its own arguments and the Paint preferences. It uses the exclusion zones stored on the object. The polygons of `-exclude` are added to them for that run only, and the object does not change. The options `-exclude <object name>` and `-clear_milling none|climb|conv` are available. See [Tcl Command Reference](Tcl-Command-Reference).
 
 ## See also
 

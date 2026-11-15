@@ -769,7 +769,7 @@ Paints the polygons of the specified object. The tool covers each polygon with t
 | `simplification` | Option (`-simplification`) | float | no | `tools_paint_simplification` | Tolerance for simplifying the toolpaths, in the units of the object. Must be 0 or more. The preference is in mm. With inch units it is converted. |
 | `final_cleanup` | Option (`-final_cleanup`) | bool | no | `tools_paint_final_cleanup` | `1` paints the reachable gaps after painting, with the next smallest tool that has a domain left. `0` does not. |
 | `clear_milling` | Option (`-clear_milling`) | str | no | `tools_paint_clear_milling` (`none`) | Cut direction of the painting passes: `none`, `climb` or `conv`. Climb is the wall on the right with an M3 spindle. The `lines`, `crosshatch` and `laser_lines` scan lines are not oriented. Another value is an error. |
-| `exclude` | Option (`-exclude`) | str | no | — | Name of a Geometry or Gerber object. Its polygons are never painted: the cutter keeps its radius away from them. A Geometry object with only lines is rejected. The command never uses the exclusion areas of the panel. |
+| `exclude` | Option (`-exclude`) | str | no | — | Name of a Geometry or Gerber object. Its polygons are never painted: the cutter keeps its radius away from them. A Geometry object with only lines is rejected. The polygons are added to the exclusion zones stored on the painted object, for this run only; the object does not change. |
 | `all` | Option (`-all`), value optional | flag | no | — | Compatibility flag. A bare `-all` is accepted. Its value is ignored, even `0`. It does not override `-single`, `-ref`, `-box` or `-area`. |
 | `ref` | Option (`-ref`) | str | no | — | Name of the object used as the paint reference. Do not use it together with `-box`. |
 | `box` | Option (`-box`) | str | no | — | Same as `-ref`. Kept for backward compatibility. |
@@ -816,7 +816,7 @@ Clears excess copper in polygons. It works as a negative Paint. It runs the same
 | `ref` | Option (`-ref`) | str | no | — | Same as `-box`. Do not use both. |
 | `area` | Option (`-area`) | str | no | — | Rectangle to clear as `xmin,ymin,xmax,ymax`, in application units, with no spaces. `xmin` must be less than `xmax`. `ymin` must be less than `ymax`. |
 | `single` | Option (`-single`) | str | no | — | Point `x,y` in application units, with no spaces. Clears the copper-free region that contains the point, as a click in Polygon Selection. Give exactly one mode: `-all`, `-box`, `-area` or `-single`. |
-| `exclude` | Option (`-exclude`) | str | no | — | Name of a Geometry or Gerber object. Its polygons are never cleared. An object with no polygons is rejected. |
+| `exclude` | Option (`-exclude`) | str | no | — | Name of a Geometry or Gerber object. Its polygons are never cleared. They are added to the exclusion zones stored on the cleared object, for this run only; the object does not change. An object with no polygons is rejected. |
 | `iso_tooldia` | Option (`-iso_tooldia`) | str | no | — | Comma separated diameters of isolation tools. Gerber source object only. Without it, no isolation is generated. A diameter cannot be in both `-tooldia` and `-iso_tooldia`. |
 | `milling_type` | Option (`-milling_type`) | str | no | — | `cl` (climb) or `cv` (conventional). Used only with `-iso_tooldia`. Without it, the command fails. |
 | `final_cleanup` | Option (`-final_cleanup`) | bool | no | from preferences | `1` removes the residual copper after clearing, with the next smallest tool that has a domain left. It follows the rules of Paint. `0` does not. |
