@@ -60,7 +60,7 @@ A project is one `.FlatPrj` file. It holds the objects of the Project tab, their
 ## Project units
 
 - The **Units** setting in **Preferences** > **General** sets the units of new projects: **Metric (mm)** or **Imperial (in)**. A change of this setting does not convert the open project. The default is `MM` (key `global_default_units`).
-- To convert the open project, select **Edit** > **Convert Project Units**. The command converts to the other unit. A confirmation box asks **Convert the open project to MM?** (or **IN**). All objects are scaled. The undo history of the project is cleared.
+- To convert the open project, select **Edit** > **Convert Project Units**, or press **Q**. The command converts to the other unit. A confirmation box asks **Convert the open project to MM?** (or **IN**). All objects are scaled. The undo history of the project is cleared.
 - You can also right-click the units label in the status bar. The menu has **Metric** and **Inch**. The entry for the current units is checked. Your choice starts the same conversion with the same confirmation.
 - If the conversion fails, the changes to the project data are rolled back. The conversion is refused while an editor is open or while the application is busy. It is also refused for an imported G-code job that has expressions in its program.
 - The Tcl command `convert_units -units IN` (or `MM`) does the same without a confirmation. See [Tcl Command Reference](Tcl-Command-Reference). The Tcl command `set_sys units` converts the project in the same way.

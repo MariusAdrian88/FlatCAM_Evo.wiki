@@ -35,19 +35,24 @@ The dialog shows the imports in three groups. The group **Raster Images** appear
 | Vector Files | PDF | `.pdf` | Gerber and Excellon objects |
 | Raster Images | Image | `.bmp .png .jpg .jpeg` | Geometry or Gerber object |
 | PCB Boards | Altium PCB | `.PcbDoc` | Gerber and Excellon objects |
+| PCB Boards | CircuitStudio / CircuitMaker PCB | `.CSPcbDoc` | Gerber and Excellon objects |
 | PCB Boards | Proteus PCB | `.pdsprj` | Gerber and Excellon objects |
 | PCB Boards | KiCad PCB | `.kicad_pcb` | Gerber and Excellon objects |
 | PCB Boards | Sprint Layout 6 | `.lay6` | Gerber and Excellon objects |
 | PCB Boards | Eagle Board | `.brd` (Eagle 6 and later, XML) | Gerber and Excellon objects |
 | PCB Boards | OrCAD/Allegro Board | `.brd` (binary) | Gerber and Excellon objects |
 | PCB Boards | Target3001 PCB | `.T3001`, `.t3001` | A native TARGET 3001! board. Formats 10031 (TARGET 17) and 10051 are tested. Other serialization versions are tried with a warning. Imports copper, pads, vias, planes, drills, the board outline, solder mask, paste, silkscreen, component names and values, and graphic layers. Text labels use reconstructed stroke lettering. A text with an English variant uses it. The variable `!PROJEKT` is filled with the file name; other variables are skipped. All texts are kept. The text issues are listed in one warning in the layer dialog. |
-| DipTrace PCB | `.dip` | Gerber and Excellon objects |
+| PCB Boards | DipTrace PCB | `.dip` | Gerber and Excellon objects |
+| PCB Boards | PADS Layout PCB | `.asc`, `.pcb` | Gerber and Excellon objects |
+| PCB Boards | EasyEDA Pro PCB | `.epro`, `.epro2`, `.epcb`, `.zip` | Gerber and Excellon objects |
+| PCB Boards | ODB++ Job | `.tgz`, `.zip` | Gerber and Excellon objects |
+| PCB Boards | IPC-2581 Board | `.xml`, `.cvg`, `.gz`, `.zip` | Gerber and Excellon objects |
 
 The dialog has a filter box. Type a part of an entry name to show only the matching entries.
 
 ### File > Import menu
 
-The **File** > **Import** submenu has these entries, in this order: **SVG as Geometry Object**, **SVG as Gerber Object**, **DXF as Geometry Object**, **DXF as Gerber Object**, **HPGL2 as Geometry Object**, **Altium PCB (.PcbDoc)**, **Proteus PCB (.pdsprj)**, **KiCad PCB (.kicad_pcb)**, **Sprint Layout 6 (.lay6)**, **Eagle Board (.brd)**, **OrCAD/Allegro Board (.brd)**, **DipTrace PCB (.dip)**.
+The **File** > **Import** submenu has these entries, in this order: **SVG as Geometry Object**, **SVG as Gerber Object**, **DXF as Geometry Object**, **DXF as Gerber Object**, **HPGL2 as Geometry Object**, **Altium PCB (.PcbDoc)**, **CircuitStudio / CircuitMaker PCB (.CSPcbDoc)**, **Proteus PCB (.pdsprj)**, **KiCad PCB (.kicad_pcb)**, **Sprint Layout 6 (.lay6)**, **Eagle Board (.brd)**, **OrCAD/Allegro Board (.brd)**, **DipTrace PCB (.dip)**, **Target3001 PCB (.T3001)**, **PADS Layout PCB (.asc, .pcb)**, **EasyEDA Pro PCB (.epro, .epro2, .epcb)**, **ODB++ Job (.tgz, .zip, folder)**, **IPC-2581 Board (.xml, .cvg, .gz, .zip)**.
 
 ### Gerber and Excellon
 
@@ -213,18 +218,30 @@ Each board import reads a native board file. The file extension and the file fil
 | Format | Extension | Notes |
 |---|---|---|
 | Altium PCB | `.PcbDoc` | A native Altium Designer board. |
+| CircuitStudio / CircuitMaker PCB | `.CSPcbDoc` | A native Altium CircuitStudio or CircuitMaker board, including split planes. |
 | Proteus PCB | `.pdsprj` | A native Proteus project. If the project has more than one board, the boards import one after the other. |
 | KiCad PCB | `.kicad_pcb` | A native KiCad board. |
 | Sprint Layout 6 | `.lay6` | A native Sprint Layout 6 board. |
 | Eagle Board | `.brd` | A native Eagle board, the XML format of Eagle 6 and later. |
-| OrCAD/Allegro Board | `.brd` | A native OrCAD or Allegro board, the binary format. |
+| OrCAD/Allegro Board | `.brd` | A native OrCAD or Allegro board, the binary format. Allegro 16.x boards (16.0 to 16.6) and newer boards are read. Some releases import with a warning. The program refuses 15.x boards and 17.0 to 17.1 boards by name. Save such a board again in a newer release. |
 | DipTrace PCB | `.dip` | Supported native DipTrace boards, including multilayer designs. Imports saved copper, pads, vias, drilling, outlines, mask, paste and documentation layers. Unsupported records and unavailable artwork are reported during the import. |
+| Target3001 PCB | `.T3001`, `.t3001` | A native TARGET 3001! board. See the entry in the table of the Import dialog above. |
+| PADS Layout PCB | `.asc`, `.pcb` | PADS Layout ASCII 9.4 to 10.0 and V2005.0, and the native binary `.pcb` of version 0x2026 and 0x2027. Imports tracks, pads, vias, drilling, outlines and the explicit solder mask and paste shapes. The program reconstructs pours, teardrops and lettering. The attribute labels of the copper layers go to the silkscreen layers. Check the import warnings and the generated artwork before you make the board. |
+| EasyEDA Pro PCB | `.epro`, `.epro2`, `.epcb`, `.zip` | An EasyEDA Pro project (V2 and V3), a single PCB document, or a `.zip` backup of a project. Imports tracks, pads, vias, stored pour fills, drilling, outlines and solder mask and paste openings. The import skips text. Copper that the program cannot read exactly stops the import. A project with more than one PCB asks for the PCB. |
+| ODB++ Job | `.tgz`, `.tar.gz`, `.tar`, `.zip`, or the `matrix` file of an unpacked job | An ODB++ job. The program finds the archive type from the content, so a renamed archive also opens. Imports the graphic layers, the drill layers and the board profile of one step. |
+| IPC-2581 Board | `.xml`, `.cvg`, `.gz`, `.zip` | An IPC-2581 revision B or C file, plain, gzip or zip. Imports the copper, solder mask, paste, silkscreen and outline layers, the plated and non-plated holes with slots, and the board profile of one step. The import skips packages, components, BOM, stackup and netlists. Copper or outline shapes that the program cannot draw exactly stop the import. |
 
 Eagle and Allegro both use `.brd`. The program reads the file content to choose the format. An Eagle board is XML. An Allegro board starts with a binary magic number. A file that cannot be read is treated as an Eagle board. A file with another extension is treated as an Altium board.
 
 Each board import opens a file dialog, then a dialog that lets you select the layers and the drills to import. The **Proteus PCB** entry reads Proteus 8 and Proteus 9 projects.
 
 Each selected layer becomes a Gerber object. The drills become an Excellon object.
+
+The **ODB++ Job** and **IPC-2581 Board** imports open only from their own menu entry. The extensions `.xml` and `.zip` are too generic to select the format.
+
+The preference **Native board import** (Preferences > Gerber > General) sets how the board imports make the copper layers. **Regions** makes regions. **Preserve primitives** keeps the pads, vias and tracks as aperture flashes and strokes where the importer supports it. Complex or clipped features stay regions.
+
+There is no Tcl command that imports a board file.
 
 The Welcome screen and the recent files list also open the Target3001 PCB entry.
 

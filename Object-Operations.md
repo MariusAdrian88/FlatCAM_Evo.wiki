@@ -221,7 +221,7 @@ Right-click an object row in the **Project** tree.
 
 - A new project uses the units of **Preferences** > **General** > **Units**. A project saved in inches opens in inches, and the status bar shows `[in]`. See [Getting Started](Getting-Started#units).
 - To convert the open project, use **Edit** > **Convert Project Units**, or right-click the units label in the status bar. See [Projects](Projects#project-units).
-- The shortcut **Q** (**Change Units**) is listed in the keyboard shortcut list, but it does nothing in this version.
+- The shortcut **Q** (**Change Units**) does the same as **Edit** > **Convert Project Units**. It converts the project to the other units. A box asks **Convert the open project to MM?** (or **IN**). Select **Yes** to convert. In an editor, **Q** does not change the units.
 
 ## Saved options
 

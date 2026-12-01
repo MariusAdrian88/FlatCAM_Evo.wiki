@@ -66,12 +66,18 @@ See [Geometry Editor](Geometry-Editor), [Excellon Editor](Excellon-Editor) and [
 | **Import** > **DXF as Gerber Object** | none | Imports a DXF file as a Gerber object. |
 | **Import** > **HPGL2 as Geometry Object** | none | Imports an HPGL2 file as a Geometry object. |
 | **Import** > **Altium PCB (.PcbDoc)** | none | Imports an Altium board file. |
+| **Import** > **CircuitStudio / CircuitMaker PCB (.CSPcbDoc)** | none | Imports a CircuitStudio or CircuitMaker board file. |
 | **Import** > **Proteus PCB (.pdsprj)** | none | Imports a Proteus board file. |
 | **Import** > **KiCad PCB (.kicad_pcb)** | none | Imports a KiCad board file. |
 | **Import** > **Sprint Layout 6 (.lay6)** | none | Imports a Sprint Layout file. |
 | **Import** > **Eagle Board (.brd)** | none | Imports an Eagle board file. |
 | **Import** > **OrCAD/Allegro Board (.brd)** | none | Imports an OrCAD or Allegro board file. |
 | **Import** > **DipTrace PCB (.dip)** | none | Imports a DipTrace file. |
+| **Import** > **Target3001 PCB (.T3001)** | none | Imports a Target3001 board file. |
+| **Import** > **PADS Layout PCB (.asc, .pcb)** | none | Imports a PADS Layout board file. |
+| **Import** > **EasyEDA Pro PCB (.epro, .epro2, .epcb)** | none | Imports an EasyEDA Pro file. |
+| **Import** > **ODB++ Job (.tgz, .zip, folder)** | none | Imports an ODB++ job. |
+| **Import** > **IPC-2581 Board (.xml, .cvg, .gz, .zip)** | none | Imports an IPC-2581 file. |
 | **Import** > (plugin items) | none | **PDF Import Tool** and **PcbWizard Import** are added here. **Image Import** is added when the optional packages are installed. |
 | **Export** > **Export SVG** | none | Exports the selection as SVG. |
 | **Export** > **Export DXF** | none | Exports the selection as DXF. |
@@ -445,7 +451,7 @@ Beginner mode hides controls. Some plugins also set the hidden controls to safe 
 
 | Panel | Beginner mode hides | Values that Beginner mode sets |
 |---|---|---|
-| [Isolation Routing](Isolation-Routing) | The tool add section, **Milling Type**, **Isolation Type**, **Rest Machining**, **Except**, **Selection** and the table context menu. | **Isolation Type** is **Full**. **Rest Machining**, **Except** and **Selected objects** are off. **Selection** is **All**. |
+| [Isolation Routing](Isolation-Routing) | The tool add section, **Milling Type**, **Isolation Type**, **Rest Machining**, **Keepout**, **Selection** and the table context menu. | **Isolation Type** is **Full**. **Rest Machining**, **Keepout** and **Selected objects** are off. **Selection** is **All**. |
 | [Non-Copper Clearing](Non-Copper-Clearing) | The tool add section, **Operation**, **Milling Type**, **Offset**, **Rest Machining**. | **Operation** is **Clear**. **Milling Type** is **Climb**. **Offset** and **Rest Machining** are off. |
 | [Cutout](Cutout) | **Convex Shape**, **Search and Add**, **Pick from DB**, the gap **Type**, the **Automatic** / **Manual** choice, **Cut by Drilling**. | The gap type is **Bridge**. **Convex Shape** is off. The cutout is **Automatic**. |
 | [Drilling](Drilling) | **Multi-Depth**, **Dwell**, **Peck drilling**, **Drill slots**, **Offset Z**, **Start Z**, **End move X,Y**, spot drilling, job transform, hole areas, **Add objects**, exclusion areas. | The job does not use multi-depth, dwell, peck, spot drilling, slots, the job transform, the extra objects, the hole areas and the exclusion areas. |

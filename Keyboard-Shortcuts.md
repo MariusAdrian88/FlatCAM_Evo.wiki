@@ -34,7 +34,7 @@ Notation: `Ctrl+S` means hold Ctrl, then press S. `Shift`, `Alt` and `Ctrl` are 
 | `N` | New Geometry object. |
 | `O` | Set origin. |
 | `P` | Open the Object Report tool (toggle). |
-| `Q` | No action in this version. The key list shows **Change Units**, but the program does not change the units with this key. |
+| `Q` | **Change Units**. Converts the open project to the other units (mm to inch, or inch to mm). A box asks for confirmation. It is the same command as **Edit** > **Convert Project Units**. In an editor, `Q` does not change the units. |
 | `R` | Rotate the selected objects clockwise by the Transform angle (`tools_transform_rotate`, 45 degrees by default). |
 | `S` | Show or hide the Tcl shell (**Command Line**). |
 | `T` | Add a tool. Works in the **Geometry** tool table, in NCC and in Paint. |
