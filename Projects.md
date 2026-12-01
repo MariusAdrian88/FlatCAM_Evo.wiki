@@ -57,6 +57,29 @@ A project is one `.FlatPrj` file. It holds the objects of the Project tab, their
 |---|---|---|
 | `global_recent_limit` | The maximum number of items in the **Recent projects** and **Recent files** lists. This setting has no control in Preferences. | 10 |
 
+## Project units
+
+- The **Units** setting in **Preferences** > **General** sets the units of new projects: **Metric (mm)** or **Imperial (in)**. A change of this setting does not convert the open project. The default is `MM` (key `global_default_units`).
+- To convert the open project, select **Edit** > **Convert Project Units**. The command converts to the other unit. A confirmation box asks **Convert the open project to MM?** (or **IN**). All objects are scaled. The undo history of the project is cleared.
+- You can also right-click the units label in the status bar. The menu has **Metric** and **Inch**. The entry for the current units is checked. Your choice starts the same conversion with the same confirmation.
+- If the conversion fails, the changes to the project data are rolled back. The conversion is refused while an editor is open or while the application is busy. It is also refused for an imported G-code job that has expressions in its program.
+- The Tcl command `convert_units -units IN` (or `MM`) does the same without a confirmation. See [Tcl Command Reference](Tcl-Command-Reference). The Tcl command `set_sys units` converts the project in the same way.
+- A tool library keeps the units in which it was made. Tools that you add from a library in other units are converted. See [Tools Database](Tools-Database).
+- Application defaults that you save stay in millimeters, also when an inch project is open.
+- A setting is read in this order: the value of the project, the saved Preferences, and then the factory value. The factory value is used only if the project and the Preferences do not hold the setting.
+
+## Undo and redo of the plot
+
+**Enable Plot** and **Disable Plot** (the **Plot** check box, the context menu and the commands for the selected, the non-selected and all objects) are steps in the Undo and Redo history. Undo restores the visibility that each object had before. Redo applies the change again. An action that changes no visibility adds no step. One action on many objects is one step. An object whose plot you switch on is drawn over the other objects.
+
+## Welcome screen
+
+The Welcome screen shows the recent files, by file type, and the commands to open or create a file. Its categories are **Project**, **PCB Manufacturing files**, **Geometry** and **PCB Boards**.
+
+- The list shows only the recent files that are on the disk. The screen checks the disk again each time it opens, and only for the file type that you selected.
+- Right-click a recent file to open the menu. **Open folder** opens the folder of the file in the file manager of the system. **Copy link** copies the folder path to the clipboard. The menu is not shown on empty space.
+- A project that you save goes to the top of the recent projects, in the Welcome screen and in the **Recent projects** menu. The **Recent** menus show the full path of a file as a tooltip.
+
 ## Advanced
 
 - **File format.** The project is a JSON document. It is written as a stream. When **Save Compressed Project** is checked, the stream is compressed with Zstandard. The loader also reads LZMA files from older versions and uncompressed files.

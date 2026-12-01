@@ -99,8 +99,19 @@ Buttons
 |---|---|---|
 | **Reset Tool** | Resets the tool parameters. | — |
 
+Move To
+
+| Parameter | Description | Default |
+|---|---|---|
+| **Corner** (combo box) | The corner or the center of the combined bounding box of the selected objects that **Move** puts on the point: **Top Left**, **Top Right**, **Bottom Left**, **Bottom Right** or **Center**. Key `tools_transform_moveto_ref`. | Bottom Left |
+| **Point** (entry) | The point `X,Y` where **Move** puts the reference. Key `tools_transform_moveto_point`. | `0.0, 0.0` |
+| **Move** | All selected objects move by the same vector, so that the chosen corner of their combined bounding box is on the point. One **Move** is one Undo step. | — |
+
 ## Advanced
 
+- **Move To and Tcl.** The Tcl command `offset` has the options `-to "X,Y"` and `-ref` (`tl`, `tr`, `bl`, `br`, `c`) for the same action.
+- **CNCJob Properties.** The **Properties** tab of a CNCJob has a **Transformations** button below the **Plugins** frame. It opens this plugin for the job. An imported CNC job with macros or subprograms shows a warning before the plugin opens, when no selected object can be transformed. The **Buffer** controls are hidden when the selection has CNC jobs and no object that supports buffering.
+- **Set Origin.** The **Set Origin** click snaps to a corner or the center of the bounding box of an object within 10 px. This snap comes before the grid snap.
 - **Reference Object.** The reference is the center of the object's bounding box. It is not the center of the copper.
 - **Buffer F.** The value is a percentage. A **Value** of 100 % makes the factor 2. A **Value** of -50 % makes the factor 0.5.
 - **Buffer and shape.** The buffer does not keep the shape of the object. It grows or shrinks each element. Use [Object Operations](Object-Operations) for other shape changes.

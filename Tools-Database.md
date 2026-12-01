@@ -80,11 +80,13 @@ The factory values are in `defaults.py`. Examples: `tools_mill_cutz` (Cut Z, -2.
   - `metadata` (keys `revision` and `units`).
   - `tools` (columns `id`, `name`, `diameter`, `target`, `tol_min`, `tol_max`, `shape`, `position`, and `record`, which holds the record as JSON).
 - Each save adds 1 to `revision`. If another program changes the file, the save is refused and you must reopen the library.
-- The library stores its units (mm, or inch in an inch project). If the application units differ from the library units, the library cannot be added to, saved or used. The tool shows the message **Application units changed. Reopen the tool library before using it.** Reopen the library to continue.
+- A tool library keeps the units in which it was made. The Tools Database shows and saves a library in its own units. When you add a tool from a library in other units to a project, the tool is converted to the project units. A legacy library that stores its units migrates with its own units, not with the **Units** preference.
+- Saves and exports use database format version 2. Older releases reject a version 2 file, also when the units match. The current version reads older libraries. A legacy SQLite library stays unchanged until you save it.
+- A tool with an invalid segment length is kept with segment length 0. A warning names the tool.
 
 ### Import and export
 
-- **Export DB** writes the library to a file. Choose `.sqlite3` or JSON (`.json`, `.FlatDB`, `.TXT`). A JSON file has this form: `{"format": "flatcam-tools", "version": 1, "units": "MM", "tools": {...}}`.
+- **Export DB** writes the library to a file. Choose `.sqlite3` or JSON (`.json`, `.FlatDB`, `.TXT`). A JSON file has this form: `{"format": "flatcam-tools", "version": 2, "units": "MM", "tools": {...}}`.
 - **Import DB** adds the tools of a file to the library. A tool that is already in the library is not added again. An ID that is already used gets a new ID.
 - **Replace library from file...** replaces the whole library with the file. You are asked to save your open changes first.
 - Import and export skip a bad record and report the number of skipped records.

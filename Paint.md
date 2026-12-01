@@ -161,7 +161,7 @@ Beginner Mode hides these controls: the **Add from DB** section, **Rest Machinin
 
 ### Tcl
 
-The Tcl command is `paint`. It uses only its own arguments and the Paint preferences. It uses the exclusion zones stored on the object. The polygons of `-exclude` are added to them for that run only, and the object does not change. The options `-exclude <object name>` and `-clear_milling none|climb|conv` are available. See [Tcl Command Reference](Tcl-Command-Reference).
+The Tcl command is `paint`. It uses only its own arguments and the Paint preferences. It uses the exclusion zones stored on the object only with `-use_zones 1`; without it, a script gives the same paths as before the zones existed. The polygons of `-exclude` always apply, for that run only, and the object does not change. The options `-exclude <object name>` and `-clear_milling none|climb|conv` are available. See [Tcl Command Reference](Tcl-Command-Reference).
 
 ## See also
 

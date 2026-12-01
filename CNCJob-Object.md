@@ -59,6 +59,7 @@ A CNCJob object holds G-code: the text that a CNC machine runs. It is made by a 
 | Button | Result | Page |
 |---|---|---|
 | **Levelling** | Opens the Levelling tool. It makes new G-code with the paths corrected for the height map. | [Levelling](Levelling) |
+| **Transformations** | Opens the [Transform](Transform) plugin for the job. A transform of the job changes its G-code. | [Transform](Transform) |
 | **GCode sender** | Opens the G-code sender. It streams the G-code to a GRBL controller. | [GCode Sender](GCode-Sender) |
 
 ### Export
@@ -84,7 +85,10 @@ Right-click a CNCJob row in the **Project** tree. See [Objects Overview](Objects
 ### Transformations and regeneration
 
 - A flip, rotate, skew or move of the CNCJob changes the G-code text. The source text is then made again, so the saved file matches the canvas.
-- For an imported G-code file, the transform rewrites the text of the file.
+- For an imported G-code file, the transform rewrites the text of the file. The park moves of the imported job (the rapid moves before the first cut, except the approach, and after the last cut) stay.
+- A move, rotate, skew or mirror of a CNCJob keeps the machine start (the start of the first travel), the toolchange and the end positions in the plot. It moves only the cuts and their approach moves.
+- A units change converts the toolchange and end positions.
+- With **Sparse Annotations** (see [Preferences CNCJob](Preferences-CNCJob)), the plot hides crowded annotation labels. Zoom in to show more labels.
 
 ### Travel and time
 

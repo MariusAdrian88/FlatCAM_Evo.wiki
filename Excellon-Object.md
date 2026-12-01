@@ -28,6 +28,7 @@ An Excellon object holds the drill holes and the slots of a drill file. Each too
 | **Plot** (check box) | Shows or hides the object on the canvas. It is in the same row as the tools table title. | On (`excellon_plot`) |
 | **Excellon Editor** (button) | Starts the Excellon Editor for this object. | - |
 | **INFO** (toggle button) | Shows or hides the attribute tree of the object. | Hidden |
+| **3D View** (button) | Shows the holes and slots of the selected Excellon objects cut through the same board. You can select more than one Excellon object. The preview uses a recognized board outline. Without an outline, it leaves a 1 mm margin around the cuts. | - |
 
 ### Tools Table
 
@@ -77,6 +78,8 @@ In **Beginner** mode, many parameters are hidden. Switch to **Advanced** to show
 Right-click an Excellon row in the **Project** tree. See [Objects Overview](Objects-Overview#context-menu). The **Join** entry **As Excellon** makes a combined Excellon object from the selection. See [Object Operations](Object-Operations).
 
 ## Advanced
+
+- **Same position, same diameter.** A hole at the same position with the same diameter is drilled once. This applies inside one object, and when objects are joined or drilled together (**Join Excellon**, Drilling with more objects, Tcl `drillcncjob`). Missing attributes come from the other copy. Then the first copy wins. A warning lists the dropped values. Drills that overlap partly are kept, with a warning.
 
 - **Units and format**: the Excellon file has its own units and number format. A file without units uses the Excellon import default (`excellon_units`, INCH). See [Preferences-Excellon](Preferences-Excellon).
 - **Slots**: a slot in a drill file is a routed hole. It is milled, not drilled. The **Slots** column counts them.

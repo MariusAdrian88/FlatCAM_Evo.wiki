@@ -27,6 +27,7 @@ A Geometry object holds paths: lines and polygons that a machine follows to cut,
 | **Name** (text box) | The object name in the project. Press Enter to apply. | Object name |
 | **Geometry Editor** (button) | Starts the Geometry Editor for this object. | - |
 | **INFO** (toggle button) | Shows or hides the attribute tree of the object. | Hidden |
+| **3D View** (button) | Previews the stored cutting paths with the stored tool diameters on a rectangular board. See the notes below. | - |
 
 ### Tools Table
 
@@ -73,6 +74,16 @@ These controls are the same for all object types. See [Object Operations](Object
 ### Beginner / Advanced (level button)
 
 In **Beginner** mode, many parameters are hidden. Switch to **Advanced** to show all of them.
+
+## 3D View
+
+The **3D View** button opens a 3D preview of the cutting paths that the object stores.
+
+- **Material removal** mode shows the copper that remains after the cuts, including the channel walls. **Tool coverage** mode shows the area that each tool sweeps, with optional centerlines.
+- A Geometry object from Isolation or NCC opens in **Material removal** mode. A Geometry object from Paint, or any other Geometry object, opens in **Tool coverage** mode.
+- The preview has controls for the board thickness, margin, color and opacity, for the copper color and thickness, and for the camera reference.
+- A Geometry object from Isolation, NCC or Paint remembers the name of its source. The name follows a rename of the source and is saved in the project. The viewer shows it also after the source is deleted.
+- The preview follows changes of the geometry and of the units. It closes when the object is deselected or deleted, when its panel is replaced, or when the project is cleared.
 
 ## Context menu
 

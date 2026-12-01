@@ -40,6 +40,7 @@ The window size is saved as the preference `global_shell_shape`. The shell opens
 - **Errors.** A Tcl error shows in the output area. The shell keeps the session, so the variables from earlier commands stay until you close the app.
 - **Processing.** A running command can be aborted with the normal abort of the app.
 - **Scripts.** A Tcl script file can be opened and run from the app. See [Tcl Scripting](Tcl-Scripting).
+- **Path completion.** The auto-completer of the Tcl Shell, the Script editor and the text editor lists the entries of a folder for a word that looks like a path. A path starts with a drive (`C:/`), a root or UNC path, `~`, or `./` or `../`. The folders come first, then the files. After a command that opens or writes one kind of file (for example `open_gerber`, `export_svg`, `write_gcode`, `open_project`, `save_project` or `source`), the popup lists only the files of that kind. A folder with more than 500 entries is cut.
 - **Plot.** Tcl commands do not plot the objects they make. Use the canvas to view them.
 
 ## See also

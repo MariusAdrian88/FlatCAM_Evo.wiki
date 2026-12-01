@@ -83,9 +83,9 @@ These values apply to all the tools.
 | **Check validity** | When checked, the tool diameters are checked. The check shows if the tools give a complete isolation. | Off |
 | **Simplify** | When checked, the paths are simplified. Points stay within the tolerance distance of the original geometry. | On |
 | Simplify tolerance (field) | The tolerance of the simplification, in mm, or inch in an inch project. | 0.001 |
-| **Except** | When checked, the area of an object is subtracted from the isolation geometry. | Off |
-| Object type (**Geometry** or **Gerber**) | The type of the object used for **Except**. It sets the kind of objects in the object combo box below. | **Geometry** |
-| Object combo box (under **Except**) | The object whose area is removed from the isolation geometry. | - |
+| **Keepout** | When checked, the area of an object is subtracted from the isolation geometry. The paths keep the tool radius away from the area. An empty Keepout object stops the run with an error. | Off |
+| Object type (**Geometry** or **Gerber**) | The type of the object used for **Keepout**. It sets the kind of objects in the object combo box below. | **Geometry** |
+| Object combo box (under **Keepout**) | The object whose area is removed from the isolation geometry. | - |
 | **Selection** (combo box) | The isolation scope. **All**: isolate all the polygons. **Area Selection**: isolate the polygons inside a selection area. **Polygon Selection**: isolate a selection of polygons. **Reference Object**: process the area of another object. | **All** |
 | **Type** (combo box, for **Reference Object**) | The type of the reference object: **Gerber**, **Excellon** or **Geometry**. | **Gerber** |
 | Reference object combo box | The object whose area is processed. Shown for **Reference Object**. | - |
@@ -145,13 +145,22 @@ With **Rest Machining**, each tool processes only what the bigger tool did not r
 - The values of the tools are limited by the ranges in the form, for example **Passes** from 1 to 9999.
 - The **Isolation Type** **Int** works only when the polygon has an opening inside.
 
+### Exclusion areas
+
+In Advanced mode, Isolation has its own exclusion areas. They belong to the isolated object (the Gerber), not to the plugin.
+
+- **Add area** adds zones to the isolated object. **Delete all** removes them. Each edit is one Undo step.
+- The zones are saved in the project.
+- The isolation paths keep the tool radius away from the zones and from a **Keepout** object.
+- A Voronoi tool with a Keepout or zones stops the run before any path is made. The message names the tool diameter.
+
 ### Beginner Mode
 
-Beginner Mode hides these controls: the **Add from DB** section, **Milling Type**, **Isolation Type**, **Apply parameters to all tools**, **Rest Machining**, **Forced Rest**, **Except**, **Selection**, **Selected objects**, the reference object controls, **Interiors**, and the table context menu. Switch the mode with the level button at the top of the panel, or in [Preferences](Preferences-Overview).
+Beginner Mode hides these controls: the **Add from DB** section, **Milling Type**, **Isolation Type**, **Apply parameters to all tools**, **Rest Machining**, **Forced Rest**, **Keepout**, **Selection**, **Selected objects**, the reference object controls, **Interiors**, and the table context menu. Switch the mode with the level button at the top of the panel, or in [Preferences](Preferences-Overview).
 
 ### Tcl
 
-The Tcl command is `isolate`. See [Tcl Command Reference](Tcl-Command-Reference).
+The Tcl command is `isolate`. The option `-use_zones 1` also applies the exclusion zones that are stored on the isolated object. `isolate` refuses a diameter that rounds to zero. See [Tcl Command Reference](Tcl-Command-Reference).
 
 ## See also
 

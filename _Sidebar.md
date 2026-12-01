@@ -50,6 +50,7 @@
 - [Invert Gerber](Invert-Gerber)
 - [Etch Compensation](Etch-Compensation)
 - [Extract](Extract)
+- [Milled Check](Milled-Check)
 - [Rules Check](Rules-Check)
 - [QR Code](QRCode)
 
@@ -72,6 +73,7 @@
 
 **Advanced**
 - [Tools Database](Tools-Database)
+- [Machine Profiles](Machine-Profiles)
 - [Preprocessors](Preprocessors)
 - [Path Optimization](Path-Optimization)
 - [Tcl Scripting](Tcl-Scripting)

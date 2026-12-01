@@ -25,7 +25,7 @@ Some controls change only after a restart. The description of each control says 
 
 Source file: `appGUI/preferences/general/GeneralAppPrefGroupUI.py`.
 
-The **Units** label at the top of this group shows that the application works in millimeters. The **General** tab has no units control. A project that holds inch units uses inch values. See [Preferences Overview](Preferences-Overview).
+The **Units** control at the top of this group sets the units of new projects: **Metric (mm)** or **Imperial (in)**. The key is `global_default_units` and the default is `MM`. The control does not convert the open project. To change the units of the open project, use **Edit** > **Convert Project Units**. See [Projects](Projects#project-units).
 
 The **Languages** list and the **Apply Language** button are in this group. Select **Apply Language** to store the selected language. The application then restarts. Nothing changes if the selected language is already the current one.
 
@@ -33,6 +33,7 @@ The **Languages** list and the **Apply Language** button are in this group. Sele
 |---|---|---|---|---|
 | Dim. Precision | The number of decimals used throughout the application. Requires an application restart. | `4` | Number 2 to 16 | `units_precision` |
 | Disable parallel shape processing | Process shapes synchronously instead of using parallel worker processes. This may improve compatibility but can reduce performance. | `False` | On or off | `global_graphic_engine_3d_no_mp` |
+| Circle to Drill | At PDF import, circles of any colour become drills in an Excellon object. The smallest circle at a shared centre or inside a larger circle is kept. Circular outlines use the path diameter, without the line width. When this option is off, only the existing white-hole detection is used. See [PDF Import](PDF-Import). | `True` | On or off | `pdf_circle_to_drill` |
 | Project Caching | Keep prepared plot shapes in memory when switching projects for faster switching. Uses more RAM. Closing a project releases its cached shapes. | `False` | On or off | `global_project_caching` |
 | SVG drill detection | At SVG import, white circles with a dark stroke (0.2 to 6 mm) become an Excellon object named '<svg name>_drills' and are left out of the imported object. | `True` | On or off | `svg_drill_detect` |
 | Workers number | The number of Qthreads made available to the App. A bigger number may finish the jobs more quickly but depending on your computer speed, may make the App unresponsive. Can have a value between 2 and 32. After change, it will be applied at next App start. | `min(4, max(2, int((os.cpu_count()) / 2))) if os.cpu_count() else 2` | Number 2 to 32 | `global_worker_number` |

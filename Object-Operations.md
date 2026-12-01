@@ -45,7 +45,7 @@ Use **Edit > Conversion**.
 | **Convert Multi to SingleGeo** | Geometry | Converts the Geometry object from the multi_geometry type to the single_geometry type. |
 | **Convert Any to Geo** | Gerber, Excellon, Geometry | Makes a new Geometry object from the selected object. |
 | **Convert Any to Gerber** | Geometry, Excellon | Makes a new Gerber object from the selected object. |
-| **Convert Any to Excellon** | Geometry, Gerber | Makes a new Excellon object from the selected object. Only the shapes that are drill holes or slots become holes. The other shapes are not converted, and the program reports how many there are. |
+| **Convert Any to Excellon** | Geometry, Gerber | Makes a new Excellon object from the selected object. Only the shapes that are drill holes or slots become holes. The other shapes are not converted, and the program reports how many there are. For a Gerber object, solid circular regions also become holes, including rounded circles from a Gerber that came from a PDF, in metric and inch projects. Rings and non-circular regions are not converted. You can export the resulting drills. |
 
 The converted object is a new object. The original object stays in the project.
 
@@ -219,8 +219,9 @@ Right-click an object row in the **Project** tree.
 
 ## Units conversion
 
-- The app works in mm. A project saved in inches opens in inches, and the status bar shows `[in]`. See [Getting Started](Getting-Started#units).
-- The shortcut **Q** (**Change Units**) is listed in the keyboard shortcut list, but it does nothing in this version. There is no control to change the units.
+- A new project uses the units of **Preferences** > **General** > **Units**. A project saved in inches opens in inches, and the status bar shows `[in]`. See [Getting Started](Getting-Started#units).
+- To convert the open project, use **Edit** > **Convert Project Units**, or right-click the units label in the status bar. See [Projects](Projects#project-units).
+- The shortcut **Q** (**Change Units**) is listed in the keyboard shortcut list, but it does nothing in this version.
 
 ## Saved options
 

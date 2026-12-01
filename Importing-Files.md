@@ -40,7 +40,8 @@ The dialog shows the imports in three groups. The group **Raster Images** appear
 | PCB Boards | Sprint Layout 6 | `.lay6` | Gerber and Excellon objects |
 | PCB Boards | Eagle Board | `.brd` (Eagle 6 and later, XML) | Gerber and Excellon objects |
 | PCB Boards | OrCAD/Allegro Board | `.brd` (binary) | Gerber and Excellon objects |
-| PCB Boards | DipTrace PCB | `.dip` | Gerber and Excellon objects |
+| PCB Boards | Target3001 PCB | `.T3001`, `.t3001` | A native TARGET 3001! board. Formats 10031 (TARGET 17) and 10051 are tested. Other serialization versions are tried with a warning. Imports copper, pads, vias, planes, drills, the board outline, solder mask, paste, silkscreen, component names and values, and graphic layers. Text labels use reconstructed stroke lettering. A text with an English variant uses it. The variable `!PROJEKT` is filled with the file name; other variables are skipped. All texts are kept. The text issues are listed in one warning in the layer dialog. |
+| DipTrace PCB | `.dip` | Gerber and Excellon objects |
 
 The dialog has a filter box. Type a part of an entry name to show only the matching entries.
 
@@ -179,6 +180,8 @@ The PDF import reads the vector artwork of a PDF file, for example a PCB print. 
 
 Clipping paths are applied. The clipped artwork is kept, and the parts outside the clip are removed.
 
+**Circle to Drill.** When **Preferences** > **General** > **Circle to Drill** is on (the default, key `pdf_circle_to_drill`), the filled circles and the circular outlines of any color become drills in an Excellon object. The imported artwork is kept. The import keeps the smallest bore at a shared center or inside a larger circle. It removes duplicate drills and keeps holes that overlap partly. A circular outline uses the path diameter without the line width. A clipped shape must still be circular. When the option is off, only the white-hole detection is used.
+
 ### Images
 
 | Import | Menu entry | Creates |
@@ -222,6 +225,8 @@ Eagle and Allegro both use `.brd`. The program reads the file content to choose 
 Each board import opens a file dialog, then a dialog that lets you select the layers and the drills to import. The **Proteus PCB** entry reads Proteus 8 and Proteus 9 projects.
 
 Each selected layer becomes a Gerber object. The drills become an Excellon object.
+
+The Welcome screen and the recent files list also open the Target3001 PCB entry.
 
 ### Drag and drop
 

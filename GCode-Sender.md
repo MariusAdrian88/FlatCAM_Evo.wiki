@@ -1,6 +1,6 @@
 > **WARNING: This feature is in development. It is not ready for production.** Test it with the spindle off and the tool away from the work.
 
-> **Not available in this version:** the plugin does not open. Its menu entry shows the message **Cancelled. This tool is not ready yet.** The sections below describe the tool as it works when it is enabled.
+> **Not available in this version:** the plugin does not open. Its menu entry shows the message **Cancelled. This tool is not ready yet.** The plugin opens only when the environment variable `FLATCAM_SENDER_DEV` is `1`, `true` or `yes` (development work). The sections below describe the tool as it works when it is enabled. The Sender is being reworked: the machine controls are moving to a dock at the right of the window, and the pages of this manual do not describe the new layout yet.
 
 The GCode Sender connects to a GRBL 1.1 controller over a serial port. It streams a CNCJob G-code to the controller. It also jogs the axes, sets the work zero, controls the spindle and the feed, probes the surface, and can level the G-code with a height map. A virtual controller runs a job on screen, and the Plot 3D tab shows the toolpath. The same tool also controls an E-Cut USB motion board. See [E-Cut](E-Cut).
 

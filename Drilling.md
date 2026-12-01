@@ -138,6 +138,13 @@ These values apply to the whole job.
 5. The plugin checks the exclusion areas. If a drill point is inside an exclusion area, the job stops with the message "Drill points inside the exclusion zones."
 6. The CNCJob object is created.
 
+### Duplicate holes and database settings
+
+- A hole at the same position with the same diameter is drilled once, also when the copies have other tool settings or attributes. See [Excellon Object](Excellon-Object).
+- With **Auto load from DB** on for the Excellon object, the tool settings that come from the database, and your later edits (including the preprocessor and the feed rate), are saved in the project. The automatic loading initializes a newly imported object once. A reopened Drilling plugin or a saved project keeps its stored choices. The **Load from DB** button applies the current database settings and supports Undo.
+- If a database tolerance match changes a drill diameter, the geometry, the tool table, the plot and the bounds of the source object are updated. Loading settings from the database marks the project as modified.
+- Each drilling operation keeps its own feed and cut depth in the G-code.
+
 ### Checks before the job is made
 
 - **Travel Z** must be above zero. Otherwise the job stops.

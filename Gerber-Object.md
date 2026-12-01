@@ -29,6 +29,7 @@ A Gerber object holds the layers of a Gerber file: copper, mask, silkscreen and 
 | **Follow** (check box) | Makes a **Follow** geometry: the path that cuts through the middle of each trace. This check box is shown in **Advanced** mode only. | Off (`gerber_follow`) |
 | **Gerber Editor** (button) | Starts the Gerber Editor for this object. | - |
 | **INFO** (toggle button) | Shows or hides the attribute tree of the object (bounds, units, shape counts). | Hidden |
+| **3D View** (button) | Shows the Gerber and Excellon objects as a 3D PCB board. The button is beside **INFO**. It was named **View 3D** before. | - |
 
 ### Tools Table (Apertures)
 

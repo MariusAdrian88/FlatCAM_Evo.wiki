@@ -59,6 +59,7 @@ Source file: `appGUI/preferences/cncjob/CNCJobAdvOptPrefGroupUI.py`.
 |---|---|---|---|---|
 | Annotation Size | The font size of the annotation text. In points. | `9` | Number 0 to 9999 | `cncjob_annotation_fontsize` |
 | Annotation Color | Set the font color for the annotation texts. | `'#990000'` | Color | `cncjob_annotation_fontcolor` |
+| Sparse Annotations | Automatically hide crowded labels. Zoom in to reveal them. Labels keep about one character of space between them. **Apply** updates the CNCJobs at once. Turning the option off shows all labels. | `True` | On or off | `cncjob_sparse_annotations` |
 
 
 ## Editor

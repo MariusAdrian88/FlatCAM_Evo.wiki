@@ -79,7 +79,7 @@ Settings of the [Non-Copper Clearing](Non-Copper-Clearing) plugin. Source file: 
 | Operation | Operation of the new tools: - Clear: clear the copper-free area - Isolation: isolate the copper features | `'clear'` | Clear = `clear`; Isolation = `iso` | `tools_ncc_operation` |
 | Overlap | How much (percentage) of the tool width to overlap each tool pass. Adjust the value starting with lower values and increasing it if areas that should be processed are still not processed. Lower values = faster processing, faster execution on CNC. Higher values = slow processing and slow execution on CNC due of too many paths. | `40` | Number 0.0 to 99.9999 | `tools_ncc_overlap` |
 | Margin | Bounding box margin. | `1.0` | Number -10000 to 10000 | `tools_ncc_margin` |
-| Method | Algorithm for copper clearing: - Standard: Fixed step inwards. - Seed-based: Outwards from seed. - Line-based: Parallel lines. | `1` (SEED) | List: `Standard`, `Seed`, `Lines`, `Combo` | `tools_ncc_method` |
+| Method | Algorithm for copper clearing: - Standard: Fixed step inwards. - Seed-based: Outwards from seed. - Line-based: Parallel lines. | `0` (STANDARD) | List: `Standard`, `Seed`, `Lines`, `Combo` | `tools_ncc_method` |
 | Connect | Draw lines between resulting segments to minimize tool lifts. | `True` | On or off | `tools_ncc_connect` |
 | Contour | Cut around the perimeter of the polygon to trim rough edges. | `True` | On or off | `tools_ncc_contour` |
 | Direction | Cut direction of the clearing passes. Climb = the wall on the right of the tool, with an M3 spindle. Lines, Crosshatch scan lines and Laser Lines are not oriented. | `none` | List: `none`, `climb`, `conv` | `tools_ncc_clear_milling` |
@@ -429,6 +429,24 @@ Settings of the [Markers](Markers) plugin. Source file: `ToolsMarkersPrefGroupUI
 | X Offset | Offset on the X axis. | `0.0` | Number -10000.0 to 10000.0 | `tools_markers_offset_x` |
 | Y Offset | Offset on the Y axis. | `0.0` | Number -10000.0 to 10000.0 | `tools_markers_offset_y` |
 
+
+### Milled Check Options
+
+Settings of the [Milled Check](Milled-Check) plugin.
+
+| Option | Description | Default | Choices | Key |
+|---|---|---|---|---|
+| Margin | The margin of the check. | `1.0` | Number | `tools_milledcheck_margin` |
+| Minimum width | The smallest copper width that is not a fault. | `0.1` | Number | `tools_milledcheck_min_width` |
+| Sliver area | The area below which a copper piece is a sliver. | `0.05` | Number | `tools_milledcheck_sliver_area` |
+| Cut tolerance | The tolerance of the cut decision. | `0.005` | Number | `tools_milledcheck_cut_tolerance` |
+| Shorts | Enables the check for shorts. | `True` | On or off | `tools_milledcheck_shorts` |
+| Opens | Enables the check for opens. | `True` | On or off | `tools_milledcheck_opens` |
+| Cuts | Enables the check for cuts through copper. | `True` | On or off | `tools_milledcheck_cuts` |
+| Necks | Enables the check for thin necks. | `True` | On or off | `tools_milledcheck_necks` |
+| Slivers | Enables the check for slivers. | `True` | On or off | `tools_milledcheck_slivers` |
+| Marker color | Color of the result markers. | `#FF0000` | Color | `tools_milledcheck_marker_color` |
+| Highlight color | Color of the selected result. | `#FFB000` | Color | `tools_milledcheck_highlight_color` |
 
 ### Subtract Plugin
 

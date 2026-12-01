@@ -56,7 +56,7 @@ For more detail, see [Projects](Projects).
 
 ### Units
 
-The app works in millimeters (mm). A project that was saved in inches opens in inches. The status bar at the bottom of the window shows the active unit, for example `[mm]`. Check the units before you generate paths.
+A new project uses the units that you set in **Edit** > **Preferences** > **General** > **Units** (millimeters by default). A project that was saved in inches opens in inches. The status bar at the bottom of the window shows the units of the open project, for example `[mm]`. To change the units of the open project, see [Projects](Projects#project-units). Check the units before you generate paths.
 
 ### Origin
 

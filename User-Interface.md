@@ -94,6 +94,7 @@ See [Projects](Projects), [Importing Files](Importing-Files), [Exporting Files](
 | **Redo** | `Ctrl+Shift+Z` | Redoes the step. |
 | **Edit Object** | `E` | Opens the editor of the selected object. |
 | **Exit Editor** | `Ctrl+S` | Saves the object and leaves the editor. |
+| **Convert Project Units…** | none | Converts the open project to the other units (mm or inch). See [Projects](Projects#project-units). |
 | **Conversion** > **Convert Single to MultiGeo** | none | Converts a single-geometry object to multi-geometry. |
 | **Conversion** > **Convert Multi to SingleGeo** | none | Converts a multi-geometry object to single-geometry. |
 | **Conversion** > **Convert Any to Geo** | none | Converts the selected object to a Geometry object. |
@@ -296,7 +297,7 @@ From left to right, the status bar shows:
 
 - The status toolbar icons (see above).
 - The **Dx, Dy** and **X, Y** coordinates.
-- The units label, for example `[mm]`. It shows the units of the active project.
+- The units label, for example `[mm]`. It shows the units of the active project. Right-click it to open a menu with **Metric** and **Inch**. Select one to convert the project. See [Projects](Projects#project-units).
 - The activity icon. It shows that a task runs.
 
 > **Screenshot placeholder:** `images/User-Interface-2.png` — the status bar with the coordinates, the grid toolbar and the units label.

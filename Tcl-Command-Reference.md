@@ -84,6 +84,11 @@ Common option: commands that run in the background accept `-timeout <millisecond
 | [`set_active`](#set_active) | Object access and misc | Sets the object with the given name as the active (selected) object in the application |
 | [`set_origin`](#set_origin) | Geometry operations | Moves all loaded objects, or one object with `-obj_name`, so that the lower left corner of the bounding box is at a given x,y point (mm) |
 | [`set_path`](#set_path) | System and settings | Sets the default folder for the Tcl Shell |
+| [`milledcheck`](#milledcheck) | PCB operations | Checks the copper that remains after CNCJobs run |
+| [`list_machine_profiles`](#list_machine_profiles) | System and settings | Lists the machine profiles |
+| [`set_machine_profile`](#set_machine_profile) | System and settings | Sets the active machine profile |
+| [`check_gcode`](#check_gcode) | CNC | Checks the G-code of a CNC Job against the active machine profile |
+| [`convert_units`](#convert_units) | System and settings | Converts the active project to MM or IN |
 | [`set_sys`](#set_sys) | System and settings | Sets the value of one system variable in the running session |
 | [`skew`](#skew) | Geometry operations | Skews (shears) one or more named objects along the X and Y axes, from a skew origin |
 | [`split_geometry`](#split_geometry) | Geometry operations | Creates one new Geometry object for each tool of a Geometry object |
@@ -729,6 +734,7 @@ Creates isolation routing geometry for the specified Gerber object. The result i
 | `cutz` | Option (`-cutz`) | float | no | — | Cut depth. Used with the V-shaped tool to find its effective diameter. |
 | `simplify` | Option (`-simplify`) | float | no | see description | Simplification tolerance of the result paths. `0` switches simplification off. Must not be negative. If not given, the value is `tools_iso_simplification_tol` when `tools_iso_simplification` is on. Otherwise it is 0. |
 | `except_obj` | Option (`-except_obj`) | str | no | — | Name of a Gerber or Geometry object whose area is excluded. The isolation paths are cut off inside it. |
+| `use_zones` | Option (`-use_zones`) | str | no | 0 | Also apply the exclusion zones of Isolation stored on the isolated object. True (1) or False (0). |
 | `rest` | Option (`-rest`) | bool | no | 0 | Rest machining. The Gerber is isolated with each tool of the `-dia` list, largest first. Each next tool isolates what the previous tool could not. One Geometry object holds all tools. |
 | `timeout` | Option (`-timeout`) | int | no | `global_background_timeout` | Maximum wait in milliseconds before a timeout error. Added by the base class for commands that run in the background. Must be between 1 and 2147483647. |
 
@@ -770,6 +776,7 @@ Paints the polygons of the specified object. The tool covers each polygon with t
 | `final_cleanup` | Option (`-final_cleanup`) | bool | no | `tools_paint_final_cleanup` | `1` paints the reachable gaps after painting, with the next smallest tool that has a domain left. `0` does not. |
 | `clear_milling` | Option (`-clear_milling`) | str | no | `tools_paint_clear_milling` (`none`) | Cut direction of the painting passes: `none`, `climb` or `conv`. Climb is the wall on the right with an M3 spindle. The `lines`, `crosshatch` and `laser_lines` scan lines are not oriented. Another value is an error. |
 | `exclude` | Option (`-exclude`) | str | no | — | Name of a Geometry or Gerber object. Its polygons are never painted: the cutter keeps its radius away from them. A Geometry object with only lines is rejected. The polygons are added to the exclusion zones stored on the painted object, for this run only; the object does not change. |
+| `use_zones` | Option (`-use_zones`) | str | no | 0 | Also apply the exclusion zones stored on the painted object. True (1) or False (0). Without it, a script gives the same paths as before the zones existed. |
 | `all` | Option (`-all`), value optional | flag | no | — | Compatibility flag. A bare `-all` is accepted. Its value is ignored, even `0`. It does not override `-single`, `-ref`, `-box` or `-area`. |
 | `ref` | Option (`-ref`) | str | no | — | Name of the object used as the paint reference. Do not use it together with `-box`. |
 | `box` | Option (`-box`) | str | no | — | Same as `-ref`. Kept for backward compatibility. |
@@ -817,6 +824,7 @@ Clears excess copper in polygons. It works as a negative Paint. It runs the same
 | `area` | Option (`-area`) | str | no | — | Rectangle to clear as `xmin,ymin,xmax,ymax`, in application units, with no spaces. `xmin` must be less than `xmax`. `ymin` must be less than `ymax`. |
 | `single` | Option (`-single`) | str | no | — | Point `x,y` in application units, with no spaces. Clears the copper-free region that contains the point, as a click in Polygon Selection. Give exactly one mode: `-all`, `-box`, `-area` or `-single`. |
 | `exclude` | Option (`-exclude`) | str | no | — | Name of a Geometry or Gerber object. Its polygons are never cleared. They are added to the exclusion zones stored on the cleared object, for this run only; the object does not change. An object with no polygons is rejected. |
+| `use_zones` | Option (`-use_zones`) | str | no | 0 | Also apply the exclusion zones stored on the cleared object. True (1) or False (0). Without it, a script gives the same paths as before the zones existed. |
 | `iso_tooldia` | Option (`-iso_tooldia`) | str | no | — | Comma separated diameters of isolation tools. Gerber source object only. Without it, no isolation is generated. A diameter cannot be in both `-tooldia` and `-iso_tooldia`. |
 | `milling_type` | Option (`-milling_type`) | str | no | — | `cl` (climb) or `cv` (conventional). Used only with `-iso_tooldia`. Without it, the command fails. |
 | `final_cleanup` | Option (`-final_cleanup`) | bool | no | from preferences | `1` removes the residual copper after clearing, with the next smallest tool that has a domain left. It follows the rules of Paint. `0` does not. |
@@ -1236,12 +1244,15 @@ Moves one or more named objects on the X axis, the Y axis or both. Works on Gerb
 | `objects` | Positional (unnamed, one or more) | str | yes | — | Names of the objects to move. Put them after the command. |
 | `x` | Option (`-x`) | float | no | 0.0 | Offset on the X axis (mm). |
 | `y` | Option (`-y`) | float | no | 0.0 | Offset on the Y axis (mm). |
+| `to` | Option (`-to`) | str | no | — | A point `"X,Y"`. All named objects move by the same vector, so that the reference of their combined bounding box is on this point. Do not use it with `-x` or `-y`. |
+| `ref` | Option (`-ref`) | str | no | Move to reference of the Transform preferences | The reference of the combined bounding box for `-to`: `tl` (top left), `tr` (top right), `bl` (bottom left), `br` (bottom right) or `c` (center). Using `-ref` without `-to` is an error. |
 
 **Examples:**
 
 ```tcl
 offset my_object_1 "my object_1" -x 1.2 -y -0.3
 offset my_object -x 1.0
+offset top bottom drill -to "6,-9" -ref tr
 ```
 
 ### `mirror`
@@ -1928,6 +1939,111 @@ Returns the default folder that the Tcl Shell uses for opening files. The comman
 get_path
 ```
 
+### `milledcheck`
+
+Class `TclCommandMilledCheck` · Source `tclCommands/TclCommandMilledCheck.py`
+
+Checks the copper that remains after the Geometry CNCJobs run, and returns a report. It does not plot. See [Milled Check](Milled-Check).
+
+**Aliases:** `milledcheck`
+
+**Required arguments:** `gerber`, `cncjobs`
+
+| Argument | Kind | Type | Required | Default | Description |
+|---|---|---|---|---|---|
+| `gerber` | Positional | str | yes | — | Name of the source Gerber object. |
+| `cncjobs` | Option (`-cncjobs`) | str | yes | — | Comma-separated names of the Geometry CNCJobs. |
+| `margin` | Option (`-margin`) | float | no | Preferences | Margin, in project units. |
+| `min_width` | Option (`-min_width`) | float | no | Preferences | Minimum width, in project units. |
+| `sliver_area` | Option (`-sliver_area`) | float | no | Preferences | Sliver area, in squared project units. |
+| `cut_tolerance` | Option (`-cut_tolerance`) | float | no | Preferences | Cut tolerance, in project units. |
+| `shorts`, `opens`, `cuts`, `necks`, `slivers` | Option | str | no | Preferences | Enable this check (`true` or `false`). |
+| `uncorrected` | Option (`-uncorrected`) | str | no | — | Program provenance: `0` = already corrected, `1` = uncorrected. |
+| `outname` | Option (`-outname`) | str | no | — | Creates an unplotted Gerber object of the remaining copper with this name. |
+
+**Examples:**
+
+```tcl
+milledcheck board -cncjobs mill_top,mill_detail -outname remaining
+```
+
+### `list_machine_profiles`
+
+Class `TclCommandListMachineProfiles` · Source `tclCommands/TclCommandListMachineProfiles.py`
+
+Returns the names of the machine profiles, one per line. `None` (no profile) is first. The active profile is marked with `*`. See [Machine Profiles](Machine-Profiles).
+
+**Aliases:** `list_machine_profiles`
+
+**Required arguments:** None
+
+**Examples:**
+
+```tcl
+list_machine_profiles
+```
+
+### `set_machine_profile`
+
+Class `TclCommandSetMachineProfile` · Source `tclCommands/TclCommandSetMachineProfile.py`
+
+Sets the active machine profile. Use `None` for no profile.
+
+**Aliases:** `set_machine_profile`
+
+**Required arguments:** `name`
+
+| Argument | Kind | Type | Required | Default | Description |
+|---|---|---|---|---|---|
+| `name` | Positional | str | yes | — | `None`, or the name of an existing machine profile (see `list_machine_profiles`). |
+
+**Examples:**
+
+```tcl
+set_machine_profile Router3018
+set_machine_profile None
+```
+
+### `check_gcode`
+
+Class `TclCommandCheckGcode` · Source `tclCommands/TclCommandCheckGcode.py`
+
+Checks the G-code that `write_gcode` would write for a CNC Job against the active machine profile. It writes no file. It returns the status (`checked`, `partially checked` or `violations`), one line per violation (`line N: KIND severity: message`) and the assumptions of the check.
+
+**Aliases:** `check_gcode`
+
+**Required arguments:** `name`
+
+| Argument | Kind | Type | Required | Default | Description |
+|---|---|---|---|---|---|
+| `name` | Positional | str | yes | — | Name of the CNC Job object. |
+
+**Examples:**
+
+```tcl
+check_gcode cnc
+```
+
+### `convert_units`
+
+Class `TclCommandConvertUnits` · Source `tclCommands/TclCommandConvertUnits.py`
+
+Converts the active project to MM or IN. Returns `ok`, or raises an error when the conversion fails. The conversion clears the undo history of the project. The command asks for no confirmation.
+
+**Aliases:** `convert_units`
+
+**Required arguments:** `units`
+
+| Argument | Kind | Type | Required | Default | Description |
+|---|---|---|---|---|---|
+| `units` | Option (`-units`) | str | yes | — | Target project units: `MM` or `IN`. |
+
+**Examples:**
+
+```tcl
+convert_units -units IN
+```
+
 ### `get_sys`
 
 Class `TclCommandGetSys` · Source `tclCommands/TclCommandGetSys.py`
@@ -1952,7 +2068,7 @@ get_sys excellon_zeros
 
 Class `TclCommandSetSys` · Source `tclCommands/TclCommandSetSys.py`
 
-Sets the value of one system variable in the running session. The command converts the value to the type of the current value. To keep the change, run `save_sys`.
+Sets the value of one system variable in the running session. The command converts the value to the type of the current value. To keep the change, run `save_sys`. `set_sys units` converts the project like `convert_units`, and clears the undo history of the project. A failed conversion is a Tcl error.
 
 **Aliases:** `set_sys`, `setsys`
 

@@ -12,7 +12,7 @@ Non-Copper Clearing (NCC) creates a Geometry object with toolpaths that remove t
 
 1. Select the copper object in the **Source Object** combo box. Set **Type** to **Gerber** or **Geometry**.
 2. Enter a cut width in **Tool Dia**, then click **Search and Add**.
-3. Select the tool row. Keep **Operation** on **Clear** and **Method** on **Seed**.
+3. Select the tool row. Keep **Operation** on **Clear** and **Method** on **Standard**.
 4. Set **Overlap** for this tool. Check that **Connect** and **Contour** are on.
 5. Click **Preview**. The area to clear appears on the canvas.
 6. Click **Generate Geometry**. A new Geometry object appears in the Project tab.
@@ -194,7 +194,7 @@ Switch back to Advanced Mode before you change these values again. The level but
 
 ### Tcl
 
-The Tcl command is `ncc` (also `ncc_clear`). It runs the same clearing as the plugin, but it uses only its own arguments and the NCC preferences. It does not read the panel or the Tools Table. It uses the exclusion zones stored on the object. The polygons of `-exclude` are added to them for that run only, and the object does not change. The options `-single x,y`, `-clear_milling none|climb|conv` and `-exclude` are available. See [Tcl Command Reference](Tcl-Command-Reference).
+The Tcl command is `ncc` (also `ncc_clear`). It runs the same clearing as the plugin, but it uses only its own arguments and the NCC preferences. It does not read the panel or the Tools Table. It uses the exclusion zones stored on the object only with `-use_zones 1`; without it, a script gives the same paths as before the zones existed. The polygons of `-exclude` always apply, for that run only, and the object does not change. The options `-single x,y`, `-clear_milling none|climb|conv` and `-exclude` are available. See [Tcl Command Reference](Tcl-Command-Reference).
 
 ### Limits
 
