@@ -74,6 +74,7 @@ See [Geometry Editor](Geometry-Editor), [Excellon Editor](Excellon-Editor) and [
 | **Import** > **OrCAD/Allegro Board (.brd)** | none | Imports an OrCAD or Allegro board file. |
 | **Import** > **DipTrace PCB (.dip)** | none | Imports a DipTrace file. |
 | **Import** > **Target3001 PCB (.T3001)** | none | Imports a Target3001 board file. |
+| **Import** > **gEDA PCB (.pcb)** | none | Imports a gEDA pcb board file. |
 | **Import** > **PADS Layout PCB (.asc, .pcb)** | none | Imports a PADS Layout board file. |
 | **Import** > **EasyEDA Pro PCB (.epro, .epro2, .epcb)** | none | Imports an EasyEDA Pro file. |
 | **Import** > **ODB++ Job (.tgz, .zip, folder)** | none | Imports an ODB++ job. |

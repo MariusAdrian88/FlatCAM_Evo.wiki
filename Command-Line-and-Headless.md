@@ -47,6 +47,7 @@ Without `--headless`, the options open the program with a window. The script or 
 
 - **Headless mode.** Headless mode runs no window, no tray icon, and no update check. The order of the work is: `--shellvar`, then `--shellfile`, then `--command`. Without `--shellfile` and `--command`, the Tcl commands are read from standard input one line at a time.
 - **Files in headless mode.** The `FILE` arguments do not open in headless mode. Use `--shellfile` or `--command` to open files with Tcl commands.
+- **Board files.** A board file on the command line opens with the same importer as **File** > **Import**. See [Open a board file by drop or command line](Importing-Files#open-a-board-file-by-drop-or-command-line). In headless mode, use the Tcl command `import_board`. See [import_board](Tcl-Command-Reference#import_board).
 - **Error messages.** In headless mode, a Tcl error writes an `ERROR Report` with the script name and the Tcl error details to standard error.
 - **Machine safety.** On a critical error in headless mode, the program stops the connected machines before it ends. See [GCode Sender](GCode-Sender).
 - **Multiprocessing.** The program starts worker processes. The option `--multiprocessing-fork` is used by these workers. Do not use it by hand.

@@ -43,6 +43,7 @@ The dialog shows the imports in three groups. The group **Raster Images** appear
 | PCB Boards | OrCAD/Allegro Board | `.brd` (binary) | Gerber and Excellon objects |
 | PCB Boards | Target3001 PCB | `.T3001`, `.t3001` | A native TARGET 3001! board. Formats 10031 (TARGET 17) and 10051 are tested. Other serialization versions are tried with a warning. Imports copper, pads, vias, planes, drills, the board outline, solder mask, paste, silkscreen, component names and values, and graphic layers. Text labels use reconstructed stroke lettering. A text with an English variant uses it. The variable `!PROJEKT` is filled with the file name; other variables are skipped. All texts are kept. The text issues are listed in one warning in the layer dialog. |
 | PCB Boards | DipTrace PCB | `.dip` | Gerber and Excellon objects |
+| PCB Boards | gEDA PCB | `.pcb` | A native gEDA pcb text board. Imports the copper on all copper layers, the solder mask and paste, the silkscreen and the outline, with the saved pad and via sizes and drills. Saves the additional named layers. Generates a fabrication drawing. |
 | PCB Boards | PADS Layout PCB | `.asc`, `.pcb` | Gerber and Excellon objects |
 | PCB Boards | EasyEDA Pro PCB | `.epro`, `.epro2`, `.epcb`, `.zip` | Gerber and Excellon objects |
 | PCB Boards | ODB++ Job | `.tgz`, `.zip` | Gerber and Excellon objects |
@@ -52,7 +53,7 @@ The dialog has a filter box. Type a part of an entry name to show only the match
 
 ### File > Import menu
 
-The **File** > **Import** submenu has these entries, in this order: **SVG as Geometry Object**, **SVG as Gerber Object**, **DXF as Geometry Object**, **DXF as Gerber Object**, **HPGL2 as Geometry Object**, **Altium PCB (.PcbDoc)**, **CircuitStudio / CircuitMaker PCB (.CSPcbDoc)**, **Proteus PCB (.pdsprj)**, **KiCad PCB (.kicad_pcb)**, **Sprint Layout 6 (.lay6)**, **Eagle Board (.brd)**, **OrCAD/Allegro Board (.brd)**, **DipTrace PCB (.dip)**, **Target3001 PCB (.T3001)**, **PADS Layout PCB (.asc, .pcb)**, **EasyEDA Pro PCB (.epro, .epro2, .epcb)**, **ODB++ Job (.tgz, .zip, folder)**, **IPC-2581 Board (.xml, .cvg, .gz, .zip)**.
+The **File** > **Import** submenu has these entries, in this order: **SVG as Geometry Object**, **SVG as Gerber Object**, **DXF as Geometry Object**, **DXF as Gerber Object**, **HPGL2 as Geometry Object**, **Altium PCB (.PcbDoc)**, **CircuitStudio / CircuitMaker PCB (.CSPcbDoc)**, **Proteus PCB (.pdsprj)**, **KiCad PCB (.kicad_pcb)**, **Sprint Layout 6 (.lay6)**, **Eagle Board (.brd)**, **OrCAD/Allegro Board (.brd)**, **DipTrace PCB (.dip)**, **Target3001 PCB (.T3001)**, **gEDA PCB (.pcb)**, **PADS Layout PCB (.asc, .pcb)**, **EasyEDA Pro PCB (.epro, .epro2, .epcb)**, **ODB++ Job (.tgz, .zip, folder)**, **IPC-2581 Board (.xml, .cvg, .gz, .zip)**.
 
 ### Gerber and Excellon
 
@@ -226,6 +227,7 @@ Each board import reads a native board file. The file extension and the file fil
 | OrCAD/Allegro Board | `.brd` | A native OrCAD or Allegro board, the binary format. Allegro 16.x boards (16.0 to 16.6) and newer boards are read. Some releases import with a warning. The program refuses 15.x boards and 17.0 to 17.1 boards by name. Save such a board again in a newer release. |
 | DipTrace PCB | `.dip` | Supported native DipTrace boards, including multilayer designs. Imports saved copper, pads, vias, drilling, outlines, mask, paste and documentation layers. Unsupported records and unavailable artwork are reported during the import. |
 | Target3001 PCB | `.T3001`, `.t3001` | A native TARGET 3001! board. See the entry in the table of the Import dialog above. |
+| gEDA PCB | `.pcb` | A native gEDA pcb text board. See "gEDA PCB" below. |
 | PADS Layout PCB | `.asc`, `.pcb` | PADS Layout ASCII 9.4 to 10.0 and V2005.0, and the native binary `.pcb` of version 0x2026 and 0x2027. Imports tracks, pads, vias, drilling, outlines and the explicit solder mask and paste shapes. The program reconstructs pours, teardrops and lettering. The attribute labels of the copper layers go to the silkscreen layers. Check the import warnings and the generated artwork before you make the board. |
 | EasyEDA Pro PCB | `.epro`, `.epro2`, `.epcb`, `.zip` | An EasyEDA Pro project (V2 and V3), a single PCB document, or a `.zip` backup of a project. Imports tracks, pads, vias, stored pour fills, drilling, outlines and solder mask and paste openings. The import skips text. Copper that the program cannot read exactly stops the import. A project with more than one PCB asks for the PCB. |
 | ODB++ Job | `.tgz`, `.tar.gz`, `.tar`, `.zip`, or the `matrix` file of an unpacked job | An ODB++ job. The program finds the archive type from the content, so a renamed archive also opens. Imports the graphic layers, the drill layers and the board profile of one step. |
@@ -241,9 +243,48 @@ The **ODB++ Job** and **IPC-2581 Board** imports open only from their own menu e
 
 The preference **Native board import** (Preferences > Gerber > General) sets how the board imports make the copper layers. **Regions** makes regions. **Preserve primitives** keeps the pads, vias and tracks as aperture flashes and strokes where the importer supports it. Complex or clipped features stay regions.
 
-There is no Tcl command that imports a board file.
+The Tcl command `import_board` imports a board file without a dialog. See [Tcl Command Reference](Tcl-Command-Reference#import_board).
 
-The Welcome screen and the recent files list also open the Target3001 PCB entry.
+The Welcome screen and the recent files list also open the board entries, for example Target3001 PCB and gEDA PCB. A board that the Tcl command `import_board` imports does not enter the recent files list.
+
+#### gEDA PCB
+
+The **gEDA PCB** entry reads the text boards of gEDA pcb. It does not need gEDA pcb.
+
+**What it reads:**
+
+- The modern records in square brackets and the legacy records in parentheses.
+- The units of each value. A bare length is a centimil in a modern record and a mil in a legacy record.
+- The layer groups, with the inner copper layers.
+- Tracks, arcs, pads, pins and vias. Plated and unplated drills.
+- The outline, the solder mask and the paste.
+- Polygons, with their clearances and thermals.
+- Text. The import draws it with the stroke font of the board.
+
+**What it creates:**
+
+- One Gerber object for each selected layer.
+- One Excellon object for the drills.
+- A generated fabrication drawing, with the drill markers, the drill chart, the outline and the title. The additional named layers of the board are kept.
+
+**How to open it:**
+
+1. Select **File** > **Import** > **gEDA PCB (.pcb)**. You can also use the Import dialog, the Welcome screen or drag and drop.
+2. Select the file.
+3. Select the layers and the drills in the dialog.
+
+**Shared extension.** gEDA and PADS both use `.pcb`. The program reads the content of the file to choose the importer. A file that is not a gEDA board is read as a PADS board.
+
+**Limits:**
+
+- The program refuses a file with very deep nesting.
+- A parse error shows a message and stops the import.
+
+### Open a board file by drop or command line
+
+A board file that you drop on the main window opens with the same importer as **File** > **Import**. A board file on the command line does the same. These extensions work: `.PcbDoc`, `.CSPcbDoc`, `.pdsprj`, `.kicad_pcb`, `.lay6`, `.brd`, `.dip`, `.T3001`, `.epro`, `.epro2`, `.epcb`, `.epru`, `.pcb` and `.asc`.
+
+The program routes `.brd` (Eagle or Allegro) and `.pcb` (gEDA or PADS) by the content of the file. ODB++ and IPC-2581 have no extension of their own. They open only from their menu entries.
 
 ### Drag and drop
 

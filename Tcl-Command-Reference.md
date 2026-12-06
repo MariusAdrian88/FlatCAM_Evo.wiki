@@ -1,4 +1,4 @@
-The Tcl commands control the program from the [Tcl Shell](Tcl-Shell) or from a script. See [Tcl Scripting](Tcl-Scripting) for how to write and run a script. This page lists 84 commands.
+The Tcl commands control the program from the [Tcl Shell](Tcl-Shell) or from a script. See [Tcl Scripting](Tcl-Scripting) for how to write and run a script. This page lists 85 commands.
 
 Each command has one or more names (aliases). Use any of the aliases shown in an entry. Positional arguments come first. Options start with a dash, for example `-outname name`. Use `True` or `1` for yes, and `False` or `0` for no. Lengths are in mm. In a project with inch units, lengths are in inch.
 
@@ -43,6 +43,7 @@ Common option: commands that run in the background accept `-timeout <millisecond
 | [`get_path`](#get_path) | System and settings | Returns the default folder that the Tcl Shell uses for opening files |
 | [`get_sys`](#get_sys) | System and settings | Returns the value of one system variable |
 | [`help`](#help) | System and settings | Shows the list of Tcl commands |
+| [`import_board`](#import_board) | Open and import | Imports a PCB design file as Gerber and Excellon objects |
 | [`import_svg`](#import_svg) | Open and import | Imports an SVG file as a Geometry object or as a Gerber object |
 | [`interiors`](#interiors) | Geometry operations | Creates a Geometry object with the interior rings (holes) of the polygons of a Geometry object |
 | [`invert_gerber`](#invert_gerber) | PCB operations | Inverts the copper of a Gerber object (the Invert Gerber plugin) |
@@ -242,6 +243,37 @@ Imports an SVG file as a Geometry object or as a Gerber object. Drill markers in
 
 ```tcl
 import_svg D:\my_beautiful_svg_file.SVG
+```
+
+### `import_board`
+
+Class `TclCommandImportBoard` · Source `tclCommands/TclCommandImportBoard.py`
+
+Imports a PCB design file as Gerber objects (layers) and Excellon objects (drill groups). It uses the same code as **File** > **Import**. It shows no dialog and does not plot.
+
+**Aliases:** `import_board`
+
+**Required arguments:** `filename`
+
+| Argument | Kind | Type | Required | Default | Description |
+|---|---|---|---|---|---|
+| `filename` | Positional | str | yes | — | Path of the board file. Enclose the path in quotes. |
+| `type` | Option (`-type value`) | str | no | `auto` | Format of the file. `auto` selects the format by the extension and the content. Values: `auto`, `pcbdoc`, `cspcbdoc`, `proteus`, `kicad_pcb`, `sprint_lay6`, `eagle_brd`, `allegro_brd`, `diptrace`, `target3001`, `geda_pcb`, `pads`, `odb`, `ipc2581`, `easyeda_pro`. ODB++ and IPC-2581 need `-type`. |
+| `layers` | Option (`-layers value`) | str | no | the layers that the **File** > **Import** chooser selects first | Comma-separated list of layer ids, layer names or drill group names. |
+| `outname` | Option (`-outname value`) | str | no | File name | Prefix of the names of the new objects. |
+
+**Notes:**
+
+- A Proteus project with more than one board fails. Use **File** > **Import**.
+- ODB++ uses the default step. EasyEDA Pro uses the default PCB. DipTrace uses the default via tenting.
+- The import does not add the file to the recent files.
+- Errors: file not found, unknown format, unknown layer (the message lists the available layers), no layer to import, or the message of the parser.
+
+**Examples:**
+
+```tcl
+import_board D:\my_board.kicad_pcb
+import_board D:\my_board.pcb -type geda_pcb -layers "component,solder,PTH" -outname my_board
 ```
 
 ## Export
