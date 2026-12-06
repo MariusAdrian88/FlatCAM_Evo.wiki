@@ -243,7 +243,7 @@ The **ODB++ Job** and **IPC-2581 Board** imports open only from their own menu e
 
 The preference **Native board import** (Preferences > Gerber > General) sets how the board imports make the copper layers. **Regions** makes regions. **Preserve primitives** keeps the pads, vias and tracks as aperture flashes and strokes where the importer supports it. Complex or clipped features stay regions.
 
-The Tcl command `import_board` imports a board file without a dialog. See [Tcl Command Reference](Tcl-Command-Reference#import_board).
+The Tcl command `import_board` imports a board file without a dialog. Use the option `-list` to see the layers of the file. See [Tcl Command Reference](Tcl-Command-Reference#import_board).
 
 The Welcome screen and the recent files list also open the board entries, for example Target3001 PCB and gEDA PCB. A board that the Tcl command `import_board` imports does not enter the recent files list.
 

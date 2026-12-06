@@ -261,9 +261,12 @@ Imports a PCB design file as Gerber objects (layers) and Excellon objects (drill
 | `type` | Option (`-type value`) | str | no | `auto` | Format of the file. `auto` selects the format by the extension and the content. Values: `auto`, `pcbdoc`, `cspcbdoc`, `proteus`, `kicad_pcb`, `sprint_lay6`, `eagle_brd`, `allegro_brd`, `diptrace`, `target3001`, `geda_pcb`, `pads`, `odb`, `ipc2581`, `easyeda_pro`. ODB++ and IPC-2581 need `-type`. |
 | `layers` | Option (`-layers value`) | str | no | the layers that the **File** > **Import** chooser selects first | Comma-separated list of layer ids, layer names or drill group names. |
 | `outname` | Option (`-outname value`) | str | no | File name | Prefix of the names of the new objects. |
+| `list` | Option (`-list`) | flag | no | — | Shows the layers and drill groups of the file. It makes no objects. Do not use it with `-layers` or `-outname`: the command gives an error. |
 
 **Notes:**
 
+- Run `-list` first to see the layer names. Then use the names in `-layers`.
+- `-list` returns one line for each layer and drill group. The columns are separated by tabs: `id`, `name`, `kind` (`gerber` for a layer, `excellon` for a drill group) and `default` (`on` if **File** > **Import** selects it first).
 - A Proteus project with more than one board fails. Use **File** > **Import**.
 - ODB++ uses the default step. EasyEDA Pro uses the default PCB. DipTrace uses the default via tenting.
 - The import does not add the file to the recent files.
@@ -272,8 +275,20 @@ Imports a PCB design file as Gerber objects (layers) and Excellon objects (drill
 **Examples:**
 
 ```tcl
+import_board D:\my_board.pcb -list
 import_board D:\my_board.kicad_pcb
 import_board D:\my_board.pcb -type geda_pcb -layers "component,solder,PTH" -outname my_board
+```
+
+Output of the first example (a gEDA board, shortened):
+
+```
+id	name	kind	default
+Top	top	gerber	on
+TopMask	Top Mask	gerber	on
+TopSilk	silk	gerber	on
+Outline	Board Outline	gerber	on
+PTH_1-2	PTH_1-2	excellon	on
 ```
 
 ## Export
