@@ -276,7 +276,6 @@ Settings of the [Milling](Milling) plugin. Source file: `ToolsMillPrefGroupUI.py
 | Overlap | Used by the Pocket method. How much (percentage) of the tool width to overlap each tool pass. Adjust the value starting with lower values and increasing it if areas that should be processed are still not processed. Lower values = faster processing, faster execution on CNC. Higher values = slow processing and slow execution on CNC due of too many paths. | `10` (in percentage) | Number 0.0 to 99.9999 | `tools_mill_milling_overlap` |
 | Advance | Used by the Helical method. Vertical distance travelled per complete revolution or slot perimeter traversal. | `0.3` | Number 0.0 to 10000.0 | `tools_mill_milling_advance` |
 | Expansion point limit | Maximum estimated path points in an Excellon milling job. Higher limits require more memory for paths, G-code and preview. | `2000000` | Number 1 to 2147483647 | `tools_mill_expansion_point_limit` |
-| Connect | Not used by the Excellon milling. The key stays for old scripts and old projects. | `True` | On or off | `tools_mill_milling_connect` |
 
 
 ### Cutout Plugin

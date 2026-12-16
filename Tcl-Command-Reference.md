@@ -1705,7 +1705,7 @@ Creates a CNCJob object from a Geometry object. The command also accepts an Exce
 | `mill_dia` | Option (`-mill_dia`) | float | no | — (the stored value) | Excellon only. Diameter of the milling tool. |
 | `milling_type` | Option (`-milling_type`) | str | no | — (the stored value) | Excellon only. drills, slots, or both. |
 | `overlap` | Option (`-overlap`) | float | no | — (the stored value) | Excellon only. Overlap in percent for the `pocket` method. Without `-method`, it selects `pocket`. |
-| `connect` | Option (`-connect`) | str (1/0) | no | — (the stored value) | Excellon only. The milling ignores it. The option stays for old scripts. Without `-method`, it selects `pocket`. |
+| `connect` | Option (`-connect`) | str (1/0) | no | — (the stored value) | Excellon only. The milling ignores the value. The option stays for old scripts, and the plugin has no **Connect** field. Without `-method`, it selects `pocket`. |
 | `method` | Option (`-method`) | str | no | — (every tool keeps its own method) | Excellon only. The cut method of the holes and slots: `contour`, `pocket` or `helical`. Without it, `-overlap` or `-connect` select `pocket`, and `-advance` selects `helical`. If you give `-overlap` or `-connect` together with `-advance`, the command fails: add `-method`. |
 | `advance` | Option (`-advance`) | float | no | — (the stored value) | Excellon only. The depth of each turn of the `helical` method, in the units of the project. Without `-method`, it selects `helical`. |
 
