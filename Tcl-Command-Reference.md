@@ -1704,13 +1704,16 @@ Creates a CNCJob object from a Geometry object. The command also accepts an Exce
 | `tools` | Option (`-tools`) | str | no | all tools | Excellon only. Comma separated tool numbers to mill. |
 | `mill_dia` | Option (`-mill_dia`) | float | no | — (the stored value) | Excellon only. Diameter of the milling tool. |
 | `milling_type` | Option (`-milling_type`) | str | no | — (the stored value) | Excellon only. drills, slots, or both. |
-| `overlap` | Option (`-overlap`) | float | no | — (the stored value) | Excellon only. Overlap in percent for clearing the holes. |
-| `connect` | Option (`-connect`) | str (1/0) | no | — (the stored value) | Excellon only. Connects the clearing paths. 1 or 0. |
+| `overlap` | Option (`-overlap`) | float | no | — (the stored value) | Excellon only. Overlap in percent for the `pocket` method. Without `-method`, it selects `pocket`. |
+| `connect` | Option (`-connect`) | str (1/0) | no | — (the stored value) | Excellon only. The milling ignores it. The option stays for old scripts. Without `-method`, it selects `pocket`. |
+| `method` | Option (`-method`) | str | no | — (every tool keeps its own method) | Excellon only. The cut method of the holes and slots: `contour`, `pocket` or `helical`. Without it, `-overlap` or `-connect` select `pocket`, and `-advance` selects `helical`. If you give `-overlap` or `-connect` together with `-advance`, the command fails: add `-method`. |
+| `advance` | Option (`-advance`) | float | no | — (the stored value) | Excellon only. The depth of each turn of the `helical` method, in the units of the project. Without `-method`, it selects `helical`. |
 
 **Examples:**
 
 ```tcl
-cncjob exc_name -mill_dia 0.8 -milling_type drills -overlap 10 -connect 1 -z_cut -1.8
+cncjob exc_name -mill_dia 0.8 -milling_type drills -method pocket -overlap 10 -z_cut -1.8
+cncjob exc_name -mill_dia 0.8 -method helical -advance 0.3 -z_cut -1.8
 cncjob geo_name -offset_type out -job_type polishing -polish_margin 1 -optimization T
 cncjob geo_name -dia 0.5 -z_cut -1.8 -dpp 0.6 -z_move 2 -feedrate 120 -pp default
 cncjob geo_name -dpp -toolchangez -dwelltime -extracut_length -startz -spindlespeed

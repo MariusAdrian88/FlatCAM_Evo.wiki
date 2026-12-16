@@ -16,7 +16,7 @@ The plugin creates a CNCJob object. For a Geometry target, it can also create an
 2. Open the plugin with **Alt+M** or the **Milling** button.
 3. Select the **Type**: **Geometry** or **Excellon**. The type must match the source object.
 4. Select the object in **Source Object**.
-5. For an Excellon target, set **Milling Diameter**, **Milling Type**, **Overlap** and **Connect**.
+5. For an Excellon target, set **Milling Diameter** and **Milling Type**. In Advanced mode, select the **Cut Method** and set its values (see [Cut Method of an Excellon tool](#cut-method-of-an-excellon-tool)).
 6. For a Geometry target, enter a diameter in **Tool Dia** and click **Search and Add**. Or click **Pick from DB**. Then set **Shape**, **Job**, **Offset Type** and **Cut Z**.
 7. Set **Travel Z**, **Feedrate X-Y** and **Feedrate Z**.
 8. Select the rows of the **Tools Table** that you want to mill.
@@ -77,8 +77,10 @@ These values belong to the selected tool. Each tool keeps its own values.
 |---|---|---|
 | **Milling Type** (Excellon only) | **Drills**: mill the drill holes of this tool. **Slots**: mill the slots of this tool. **Both**: mill the drills and the slots. | Both (`tools_mill_milling_type`) |
 | **Milling Diameter** (Excellon only) | The diameter of the tool that does the milling. | 0.1 (`tools_mill_milling_dia`) |
-| **Overlap** (Excellon only) | How much of the tool width each pass overlaps the previous pass, in percent. A lower value is faster. A higher value gives more paths and slower execution. Adjust it from a low value, and raise it when some areas are not milled. | 10 % (`tools_mill_milling_overlap`) |
-| **Connect** (Excellon only) | Draws lines between the resulting segments to reduce tool lifts. | On (`tools_mill_milling_connect`) |
+| **Cut Method** (Excellon only, Advanced) | How the tool cuts a hole or a slot. **Contour**: cuts the perimeter. **Pocket**: clears the entire interior. **Helical**: cuts the perimeter while it descends continuously. See [Cut Method of an Excellon tool](#cut-method-of-an-excellon-tool). | Contour (`tools_mill_milling_method`) |
+| **Overlap** (Excellon only, Advanced) | Shown for **Pocket** only. How much of the tool width each pass overlaps the previous pass, in percent. A lower value is faster. A higher value gives more paths and slower execution. Adjust it from a low value, and raise it when some areas are not milled. | 10 % (`tools_mill_milling_overlap`) |
+| **Advance** (Excellon only, Advanced) | Shown for **Helical** only. The vertical distance for each complete turn of a hole, or for each pass along the perimeter of a slot. The value must be above zero. | 0.3 (`tools_mill_milling_advance`) |
+| **Connect** (Excellon only) | The Excellon milling no longer uses **Connect**. The key stays for old scripts and old projects. | On (`tools_mill_milling_connect`) |
 | **Offset Type** (Geometry only, Advanced) | Where the tool cuts relative to the geometry line. **Path**: cut on the line. **In**: cut inside the line, so the result is a pocket. **Out**: cut outside the line. **Custom**: cut at the offset in **Custom**. | Path (`tools_mill_offset_type`) |
 | **Custom** (Geometry only, Advanced) | The offset for **Offset Type** **Custom**. A positive value cuts outside. A negative value cuts inside. Shown only with **Custom**. | 0.0 (`tools_mill_offset_value`) |
 | **Shape** (Geometry only) | The tool shape. **C1** to **C4**: circular tool with 1 to 4 flutes. **B**: ball tip. **V**: V-shape tool. **L**: laser. Selecting **L** selects the laser preprocessor (default_laser). Selecting **V** selects the **Isolation** job and shows the V-tip fields. | C1 (`tools_mill_tool_shape`) |
@@ -89,7 +91,7 @@ These values belong to the selected tool. Each tool keeps its own values.
 | **Overlap** (Polishing only) | How much of the tool width each polishing pass overlaps, in percent. | 5 % (`tools_mill_polish_overlap`) |
 | **Method** (Polishing only) | The polishing algorithm. **Standard**: fixed steps inwards. **Seed**: outwards from a seed point. **Lines**: parallel lines. | Standard (`tools_mill_polish_method`) |
 | **Cut Z** | The cutting depth. Use a negative value, below the copper surface. For a Polishing job the label changes to **Pressure**. A higher absolute value gives more brush pressure. For a V-shape tool, the depth is calculated from the V-tip values. | -2.4 (`tools_mill_cutz`) |
-| **Multi-Depth** (Advanced) | Cut in several passes. Each pass goes down by **Depth per pass** until **Cut Z** is reached. Not shown for laser preprocessors. | Off (`tools_mill_multidepth`) |
+| **Multi-Depth** (Advanced) | Cut in several passes. Each pass goes down by **Depth per pass** until **Cut Z** is reached. Not shown for laser preprocessors. For an Excellon target, it is shown for the **Contour** and **Pocket** methods only. | Off (`tools_mill_multidepth`) |
 | **Depth per pass** (Advanced) | The depth of each pass. Use a positive value. Shown with **Multi-Depth**. | 0.8 (`tools_mill_depthperpass`) |
 | **Travel Z** | The height of the tool when it moves across the XY plane. For a laser_z preprocessor, the label is **Focus Z**. | 2 (`tools_mill_travelz`) |
 | **Feedrate X-Y** | The cutting speed in the XY plane, in units per minute. | 120 (`tools_mill_feedrate`) |
@@ -145,6 +147,27 @@ These values apply to the whole job.
 - **Roughing**, **Finishing** and **Isolation** are informative. They do not change the job. Set the feedrate and the depth in the fields.
 - A V-shape tool (shape **V**) selects **Isolation** and calculates **Cut Z** from the V-tip values.
 - **Polishing** fills the area of the object. **Margin** sets the size of the area. **Overlap** and **Method** set the fill pattern. The **Cut Z** field becomes **Pressure**.
+
+### Cut Method of an Excellon tool
+
+Each tool of an Excellon target has its own **Cut Method**. The **Cut Method** field is in Advanced mode only. The field shows the fields that the selected method needs.
+
+| Cut Method | What it cuts | Fields that it shows |
+|---|---|---|
+| **Contour** (default) | The perimeter of the hole or slot. | **Multi-Depth** and **Depth per pass** |
+| **Pocket** | The entire interior. A round hole is cleared with a spiral. A slot is cleared with a capsule shaped sweep. | **Overlap**, **Multi-Depth** and **Depth per pass** |
+| **Helical** | The perimeter, while the tool descends continuously. The turns have the depth of **Advance**. The cut ends on a vertex of the hole outline. | **Advance** |
+
+> **Screenshot placeholder:** `images/Milling-6.png` - The Parameters for Tool frame with the Excellon target in Advanced mode. Show the Cut Method combo set to Helical, with the Advance field.
+
+- **Cut direction.** **Contour**, **Pocket** and **Helical** all cut in the same direction (clockwise), also for slots.
+- **Advance.** With **Helical**, the tool goes down by **Advance** for each complete turn of a hole. In a slot, it goes down by **Advance** for each pass along the perimeter. The value must be above zero. The descent is not faster than **Feedrate Z** allows. A shallow turn keeps **Feedrate X-Y**.
+- **Multi-Depth in Basic mode.** Multi-Depth (**Multi-Depth** and **Depth per pass**) is shown in Advanced mode only. Basic mode keeps the values that you set, and it sets the **Contour** method only. When **Multi-Depth** is off, the job ignores **Depth per pass**. With **Multi-Depth** on, **Depth per pass** must be above zero. **Helical** does not use **Multi-Depth**.
+- **Cutter too large.** The plugin rejects a tool that is too large for the **Contour**, **Pocket** or **Helical** cut of a hole or slot. The message names the tool.
+- **Path point limit.** Before the job is built, the plugin estimates the number of path points. If the number is above the **Expansion point limit**, the job stops with a message. The message tells you how to reduce the job: for **Contour**, increase **Depth per pass** or select fewer features. For **Pocket**, reduce **Overlap**, increase **Depth per pass** or select fewer features. For **Helical**, increase **Advance** or select fewer features. If levelling is on, you can also increase the levelling spacing. You can also raise the limit in Preferences > Plugins > Milling Plugin > Excellon Milling > **Expansion point limit** (default 2000000). A large board with many holes can need a higher limit. A higher limit needs more memory for the paths, the G-code and the preview.
+- **Preprocessors.** **Helical** works with 29 preprocessors. They move X, Y and Z together in one coordinated move. The laser preprocessors, the plotter preprocessor (`hpgl`), `Check_points` and the solder paste preprocessors (`Paste_1`, `Paste_GRBL`, `Paste_Marlin`) refuse it with a message. See [Preprocessors](Preprocessors).
+- **Old jobs.** Generate the G-code of an old `NCCAD9` job or an old Roland MDX-20 or MDX-540 drill job again. The old files are not safe to run.
+- **Tcl.** The `cncjob` command has the options `-method` and `-advance`. See [Tcl Command Reference](Tcl-Command-Reference#cncjob).
 
 ### Laser
 

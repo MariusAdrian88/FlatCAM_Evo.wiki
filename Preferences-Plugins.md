@@ -272,8 +272,11 @@ Settings of the [Milling](Milling) plugin. Source file: `ToolsMillPrefGroupUI.py
 | Method | Algorithm for polishing: - Standard: Fixed step inwards. - Seed-based: Outwards from seed. - Line-based: Parallel lines. | `0` | List: `Standard`, `Seed`, `Lines` | `tools_mill_polish_method` |
 | Milling Type | Milling type: - Drills -> will mill the drills associated with this tool - Slots -> will mill the slots associated with this tool - Both -> will mill both drills and mills or whatever is available | `'both'` | Drills = `drills`; Slots = `slots`; Both = `both` | `tools_mill_milling_type` |
 | Milling Diameter | The diameter of the tool who will do the milling | `0.1` | Number 0.0 to 10000.0 | `tools_mill_milling_dia` |
-| Overlap | How much (percentage) of the tool width to overlap each tool pass. Adjust the value starting with lower values and increasing it if areas that should be processed are still not processed. Lower values = faster processing, faster execution on CNC. Higher values = slow processing and slow execution on CNC due of too many paths. | `10` (in percentage) | Number 0.0 to 99.9999 | `tools_mill_milling_overlap` |
-| Connect | Draw lines between resulting segments to minimize tool lifts. | `True` | On or off | `tools_mill_milling_connect` |
+| Cut Method | Contour cuts the perimeter. Pocket clears the entire interior. Helical cuts the perimeter while continuously descending. | `'contour'` | Contour = `contour`; Pocket = `pocket`; Helical = `helical` | `tools_mill_milling_method` |
+| Overlap | Used by the Pocket method. How much (percentage) of the tool width to overlap each tool pass. Adjust the value starting with lower values and increasing it if areas that should be processed are still not processed. Lower values = faster processing, faster execution on CNC. Higher values = slow processing and slow execution on CNC due of too many paths. | `10` (in percentage) | Number 0.0 to 99.9999 | `tools_mill_milling_overlap` |
+| Advance | Used by the Helical method. Vertical distance travelled per complete revolution or slot perimeter traversal. | `0.3` | Number 0.0 to 10000.0 | `tools_mill_milling_advance` |
+| Expansion point limit | Maximum estimated path points in an Excellon milling job. Higher limits require more memory for paths, G-code and preview. | `2000000` | Number 1 to 2147483647 | `tools_mill_expansion_point_limit` |
+| Connect | Not used by the Excellon milling. The key stays for old scripts and old projects. | `True` | On or off | `tools_mill_milling_connect` |
 
 
 ### Cutout Plugin
