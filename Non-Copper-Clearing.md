@@ -41,7 +41,7 @@ The table holds the tools that the algorithm uses. The columns are described in 
 | **Tool Dia** | The diameter of a new tool. Used by **Search and Add**, **Optimal** and **Pick from DB**. | 0.1 |
 | **Optimal** | Finds a tool diameter that gives a complete isolation. | - |
 | **Search and Add** | Adds a tool with the diameter of **Tool Dia**. A background search in the [Tools Database](Tools-Database) looks for a matching tool. If nothing is found, a default tool is added. | - |
-| **Pick from DB** | Opens the [Tools Database](Tools-Database) and adds the tool you select. The tool keeps the **ATC Tool** number of the database tool. This plugin has no **ATC Tool** field: the number goes to the Geometry object and shows in [Milling](Milling). A new diameter in the table sets it to 0. See [Automatic Tool Changer](Automatic-Tool-Changer). | - |
+| **Pick from DB** | Opens the [Tools Database](Tools-Database) and adds the tool you select. The tool keeps the **ATC Tool** number of the database tool. This plugin has no **ATC Tool** field: the number goes to the Geometry object and shows in [Milling](Milling). A new diameter in the table, or a tool shape of another group (flat C1 to C4, ball, V, laser), sets it to 0. See [Automatic Tool Changer](Automatic-Tool-Changer). | - |
 | Delete (trash icon) | Deletes the selected tools in the table. Select a row first. | - |
 
 ### Parameters for the selected tool

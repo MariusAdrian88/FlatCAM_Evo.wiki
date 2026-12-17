@@ -38,11 +38,13 @@ The number belongs to one physical cutter. The application decides which tools a
 
 | Tool | Same cutter when |
 |---|---|
-| A drill (Drilling) | The diameter is the same. |
-| A milling tool that is not a V tool | The diameter is the same. |
+| A drill (Drilling) | The diameter is the same. The shape does not matter. |
+| A flat end mill (shape **C1**, **C2**, **C3** or **C4**) | The diameter is the same. The number of flutes does not matter: a C1 and a C2 tool of one diameter are the same cutter. |
+| A ball end mill (shape **B**) | The diameter is the same. |
+| A laser tool (shape **L**) | The diameter is the same. |
 | A V tool (shape **V**) | The **V-Tip Dia** and the **V-Tip Angle** are the same. The depth (**Cut Z**) does not matter: the same V tool at 2 depths is the same cutter. |
 
-A V tool and a tool of another shape are never the same cutter.
+Tools of 2 different shape groups (flat, ball, V, laser) are never the same cutter, also with the same diameter. A tool without a shape is a flat end mill.
 
 ### Milling of an Excellon object
 
@@ -74,7 +76,7 @@ Different cutters of one job with tool changes cannot share an ATC number. The a
 
 `ATC: different cutters share an ATC number. No G-code is made. Give each cutter its own number: T5: 0.1, 0.2`
 
-The message lists each shared number with its cutters (diameters, or `V 0.2 / 60` for a V tool: V-Tip Dia / V-Tip Angle). Give each cutter its own number, and generate the job again.
+The message lists each shared number with its cutters: the diameter of a flat end mill or a drill (`0.8`), `B 1.0` for a ball end mill, `L 0.1` for a laser tool, or `V 0.2 / 60` for a V tool (V-Tip Dia / V-Tip Angle). Give each cutter its own number, and generate the job again.
 
 - The check applies to [Drilling](Drilling), [Milling](Milling) (Geometry and Excellon targets), Photo Carve and the Tcl commands `cncjob` and `drillcncjob`.
 - A job without tool changes (**Tool change Z** off) is not checked.
@@ -102,17 +104,18 @@ Set the number one time in the [Tools Database](Tools-Database), and save the da
 The number belongs to one physical cutter. Another cutter gets the number 0 (automatic). The number goes to 0 when:
 
 - You change the diameter of a tool in the tool table of Milling, Isolation Routing, Non-Copper Clearing or Paint.
-- You change the tool shape, the **V-Tip Dia** or the **V-Tip Angle** of a tool in Milling or in Isolation Routing.
+- You change the tool shape, the **V-Tip Dia** or the **V-Tip Angle** of a tool in Milling or in Isolation Routing, and the tool becomes another cutter (see [The same cutter](#the-same-cutter)). A change from C1 to C2 keeps the number.
+- You change the tool shape in the tool table of Non-Copper Clearing or Paint, and the tool becomes another cutter.
 - You change the **Milling Diameter**, the tool shape, the **V-Tip Dia** or the **V-Tip Angle** in Milling with an Excellon target (the number of the end mill).
 - You change the diameter of a tool in the [Geometry Editor](Geometry-Editor) or in the [Excellon Editor](Excellon-Editor).
 - Cutout uses another diameter than the database tool.
 - The Tcl command `cncjob` makes another cutter with `-dia` (a single-tool Geometry) or `-mill_dia` (an Excellon object).
-- **Apply parameters to all tools** copies a shape or V-Tip values that make another cutter of a tool (Milling, Isolation Routing), or another end mill (Drilling, the number of the end mill).
+- **Apply parameters to all tools** copies a shape or V-Tip values that make another cutter of a tool (Milling, Isolation Routing, Non-Copper Clearing), or another end mill (Drilling, the number of the end mill).
 
 The number does not change when:
 
 - You change the **Cut Z** of a tool. A V tool at another depth is the same cutter.
-- You change the diameter, the shape or the V-Tip values of a tool in the Tools Database. The tools in a project are copies, and the database does not reset the number.
+- You change the diameter, the shape or the V-Tip values of a tool in the Tools Database. The tools in a project are copies, and the database does not reset the number. With **ATC** on, an edit that makes another cutter of a tool with a number shows a warning: `The cutter changed. Check its ATC Tool number.: T12`. Check that the slot holds the new cutter, or set another number.
 - You click **Apply parameters to all tools** and the cutter of the tool stays the same. This button does not copy **ATC Tool**: each tool keeps its own number.
 
 Other rules:
@@ -229,6 +232,7 @@ drillcncjob board.drl -drilled_dias all -toolchange 1 -pp GRBL_11
 | The number went back to 0. | The cutter changed: the diameter in the plugin or in an editor, the tool shape, the **V-Tip Dia**, the **V-Tip Angle**, or the **Milling Diameter** of an Excellon target. Set the number again. |
 | The error `ATC: different cutters share an ATC number. No G-code is made. Give each cutter its own number: ...` | Two different cutters of the job have the same number. No CNCJob object is made. Give each cutter its own number, and generate the job again. See [Shared numbers](#shared-numbers). |
 | The warning `ATC: an ATC number is one cutter. Select one tool, or tools of the same cutter.` | You typed a number with more than one tool selected, and the tools are different cutters. Nothing was stored. Select one tool, or only tools of the same cutter, and type the number again. |
+| The warning `The cutter changed. Check its ATC Tool number.: T12` in the Tools Database. | You changed the diameter, the shape or the V-Tip values of a tool with a number, and it is now another cutter. The tool keeps its number. Check that slot 12 holds the new cutter, or set another number, and save the database. |
 | In Milling with an Excellon target, the field shows 0, but the drill has a number in Drilling. | Normal: the end mill has its own number. Set it in Milling. See [Milling of an Excellon object](#milling-of-an-excellon-object). |
 | The warning `ATC: tools without an ATC number use an automatic number`. | Some tools have no number. Check the listed T numbers against the slots, or assign numbers. |
 | The pause (M0) is still in the G-code. | The preprocessor has no M6 (a manual change), or the tool change has a probe move. Select a preprocessor with M6. |

@@ -105,6 +105,7 @@ The factory values are in `defaults.py`. Examples: `tools_mill_cutz` (Cut Z, -2.
 - The plugin receives the tool data with the prefixes of its operation only.
 - A plugin that looks up a tool by diameter uses the same rule: an exact diameter match wins. Otherwise a tolerance range (`tol_min` to `tol_max`) is used. A record for the specific operation wins over a **General** record. If more than one record is equally suitable, the result is not used.
 - The **ATC Tool** number goes with the tool to the plugin. It is a copy: a later change in the library does not change the tools that are already in a project. See [Automatic Tool Changer](Automatic-Tool-Changer#tools-database).
+- An edit of the diameter, the shape or the V-Tip values keeps the **ATC Tool** number. With **ATC** on, an edit that makes another cutter of a tool with a number shows a warning: `The cutter changed. Check its ATC Tool number.: T12`. Check that the slot holds the new cutter.
 
 ### Limits
 
