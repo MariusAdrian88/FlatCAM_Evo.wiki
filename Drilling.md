@@ -82,7 +82,7 @@ These values belong to the selected tool. Each tool keeps its own values.
 | **Spindle direction** (Advanced) | The direction of the spindle. **CW** (clockwise) or **CCW** (counter-clockwise). Laser preprocessors ignore this option. | CW (`tools_drill_spindledir`) |
 | **Fast Plunge** (Advanced) | The vertical move from the toolchange height to **Travel Z** is done with G0 (the fastest speed). The move is done at the toolchange X,Y position. | Off (`tools_drill_f_plunge`) |
 | **Fast Retract** (Advanced) | Exit strategy. When off, the tool leaves the hole slowly with **Feedrate Z** up to zero depth and then moves fast to **Travel Z**. When on, the tool moves from **Cut Z** to **Travel Z** in one fast move (G0). | Off (`tools_drill_f_retract`) |
-| **ATC Tool** (ATC only) | The T number of the tool in the automatic tool changer. 0 = automatic. Range 0 to 9999. Shown only when **ATC** is on in Preferences > CNC-JOB (after **Apply** or **Save**), in Beginner and Advanced mode. **Load from DB** brings the number of the database tool. See [Automatic Tool Changer](Automatic-Tool-Changer). | 0 (`atc_tool_number`) |
+| **ATC Tool** (ATC only) | The T number of the tool in the automatic tool changer. 0 = automatic. Range 0 to 9999. Shown only when **ATC** is on in Preferences > CNC-JOB (after **Apply** or **Save**), in Beginner and Advanced mode. **Load from DB** brings the number of the database tool. With more tools selected, a number is stored only when all of them have the same diameter. The Milling of this Excellon object uses its own number for the end mill, not this number. See [Automatic Tool Changer](Automatic-Tool-Changer). | 0 (`atc_tool_number`) |
 | **Apply parameters to all tools** (Advanced) | Copies the values of the current form to all tools in the Tools Table. It does not copy **ATC Tool**. | — |
 
 > **Screenshot placeholder:** `images/Drilling-4.png` - The Parameters for Tool frame in Advanced mode with the Drill slots, Peck drilling and Fast Retract options visible.
@@ -145,6 +145,7 @@ These values apply to the whole job.
 - With **Auto load from DB** on for the Excellon object, the tool settings that come from the database, and your later edits (including the preprocessor and the feed rate), are saved in the project. The automatic loading initializes a newly imported object once. A reopened Drilling plugin or a saved project keeps its stored choices. The **Load from DB** button applies the current database settings and supports Undo.
 - If a database tolerance match changes a drill diameter, the geometry, the tool table, the plot and the bounds of the source object are updated. Loading settings from the database marks the project as modified.
 - Each drilling operation keeps its own feed and cut depth in the G-code.
+- With **ATC** on and **Tool change Z** on, 2 drills with different diameters and the same ATC number stop the job with an error. No G-code is made. See [Automatic Tool Changer](Automatic-Tool-Changer#shared-numbers).
 - Tools with the same diameter and the same settings become one tool in the job. With **ATC** on, tools with different **ATC Tool** numbers stay separate. With **ATC** off, the numbers are not compared. See [Automatic Tool Changer](Automatic-Tool-Changer#merge-and-join).
 
 ### Checks before the job is made

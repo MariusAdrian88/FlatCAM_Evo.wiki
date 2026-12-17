@@ -62,7 +62,7 @@ Use **Edit > Join Objects**, or the **Join** entry of the project context menu.
 | Project context menu **Join > As Excellon** | Any selected objects | A new Excellon object. |
 | Project context menu **Join > As Geometry** | Any selected objects | A new Geometry object. |
 
-Select the objects to join before you start the operation. The source objects are kept. With the **ATC** option on (Preferences > CNC-JOB), tools with different **ATC Tool** numbers are not fused. See [Automatic Tool Changer](Automatic-Tool-Changer#merge-and-join).
+Select the objects to join before you start the operation. The source objects are kept. With the **ATC** option on (Preferences > CNC-JOB), tools with different **ATC Tool** numbers are not fused. In a join into an Excellon object, the number of a Geometry tool becomes the number of the drill: check the numbers. See [Automatic Tool Changer](Automatic-Tool-Changer#merge-and-join).
 
 ## Copy
 

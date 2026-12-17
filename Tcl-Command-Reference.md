@@ -1663,7 +1663,7 @@ ncr name -margin 0.1 -rounded True -outname name_ncr
 
 Class `TclCommandCncjob` · Source `tclCommands/TclCommandCncjob.py`
 
-Creates a CNCJob object from a Geometry object. The command also accepts an Excellon object. It mills the holes with the Milling plugin logic. Options that you do not give keep the stored settings of the object or tool. With the `cncjob_atc` option on, the T numbers are the ATC tool numbers of the tools (`atc_tool_number`). The command has no option for the number. See [Automatic Tool Changer](Automatic-Tool-Changer).
+Creates a CNCJob object from a Geometry object. The command also accepts an Excellon object. It mills the holes with the Milling plugin logic. Options that you do not give keep the stored settings of the object or tool. With the `cncjob_atc` option on, the T numbers are the ATC tool numbers of the tools (`atc_tool_number`). For an Excellon object, the number is the number of the end mill set in Milling (`atc_mill_tool_number`), never the number of the drill. A `-dia` or `-mill_dia` that makes another cutter gives it the number 0. With a tool change, the command fails when different cutters share a number. The command has no option for the number. See [Automatic Tool Changer](Automatic-Tool-Changer).
 
 **Aliases:** `cncjob`
 
@@ -1723,7 +1723,7 @@ cncjob geo_name -dpp -toolchangez -dwelltime -extracut_length -startz -spindlesp
 
 Class `TclCommandDrillcncjob` · Source `tclCommands/TclCommandDrillcncjob.py`
 
-Generates a Drill CNC Job from an Excellon object. You select the tools with -drilled_dias. You can add more Excellon objects with -objects. Options that you do not give keep the stored settings of each tool. With the `cncjob_atc` option on, the T numbers are the ATC tool numbers of the tools, and tools with different numbers are not merged. See [Automatic Tool Changer](Automatic-Tool-Changer).
+Generates a Drill CNC Job from an Excellon object. You select the tools with -drilled_dias. You can add more Excellon objects with -objects. Options that you do not give keep the stored settings of each tool. With the `cncjob_atc` option on, the T numbers are the ATC tool numbers of the tools, and tools with different numbers are not merged. With a tool change, the command fails when drills with different diameters share a number. See [Automatic Tool Changer](Automatic-Tool-Changer#shared-numbers).
 
 **Aliases:** `drillcncjob`
 

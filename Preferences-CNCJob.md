@@ -97,7 +97,7 @@ For the pre-processors, see [Preprocessors](Preprocessors).
 
 - The **Coordinates** and **Feedrate** values set the number of decimals in the G-Code. They do not change the geometry.
 - **Force Windows style line-ending** writes `\r\n` line endings on other operating systems.
-- **ATC** is an application setting. It is not saved in the project. With **ATC** off, the G-code is the same as before the option existed. See [Automatic Tool Changer](Automatic-Tool-Changer).
+- **ATC** is an application setting. It is not saved in the project. With **ATC** off, the T numbers are the row IDs of the tools and the tool changes keep their pauses. With **ATC** on, different cutters of a job with tool changes cannot share a number: the job stops with an error. See [Automatic Tool Changer](Automatic-Tool-Changer).
 
 ## See also
 
