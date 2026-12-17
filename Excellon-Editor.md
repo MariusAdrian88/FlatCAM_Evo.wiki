@@ -245,6 +245,8 @@ For a slot, the overall length is the endpoint distance plus the tool diameter.
 
 **Exit Editor** and Ctrl+S open the dialog **Do you want to save the changes?** with the buttons **Save**, **Save as New**, **No** and **Cancel**. **Save** writes the changes to the Excellon object. **Save as New** creates a new Excellon object and leaves the source unchanged. **No** leaves the editor and the changes are lost. **Cancel** returns to the editor.
 
+The save fuses the tools that have the same diameter and the same settings. With the **ATC** option on, tools with different **ATC Tool** numbers stay separate. A tool with a new diameter gets the **ATC Tool** number 0. See [Automatic Tool Changer](Automatic-Tool-Changer).
+
 ## Undo and redo
 
 | Action | Key |

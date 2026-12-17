@@ -103,7 +103,8 @@ These values belong to the selected tool. Each tool keeps its own values.
 | **Turn ON Code** (laser only) | The G-code that turns the laser on. Choices: **M03** and **M04**. | M03 (stored as `M3`, `tools_mill_laser_on`) |
 | **Dwell** (Advanced) | Pause the spindle before the cut to let it reach its speed. Enter the time in **Dwell time**. Not shown for laser preprocessors. | Off (`tools_mill_dwell`) |
 | **Dwell time** (Advanced) | The pause time in seconds. Shown with **Dwell**. | 1 (`tools_mill_dwelltime`) |
-| **Apply parameters to all tools** (Advanced) | Copies the values of the current form to all tools. | — |
+| **ATC Tool** (ATC only) | The T number of the tool in the automatic tool changer. 0 = automatic. Range 0 to 9999. Shown only when **ATC** is on in Preferences > CNC-JOB (after **Apply** or **Save**), in Beginner and Advanced mode. A tool from the Tools Database brings its number. A new diameter sets it to 0. See [Automatic Tool Changer](Automatic-Tool-Changer). | 0 (`atc_tool_number`) |
+| **Apply parameters to all tools** (Advanced) | Copies the values of the current form to all tools. It does not copy **ATC Tool**. | — |
 | **Path optimization** (Advanced) | The order in which the paths of a tool are cut. **Rtree**: Rtree algorithm. **MetaHeuristic**: Google OR-Tools with Guided Local Search. It runs for the **Search time**. **Basic**: Google OR-Tools basic algorithm. It runs for the **Search time**. **TSA**: travelling salesman algorithm. **None**: the paths in the order of the geometry. MetaHeuristic and Basic are disabled when OR-Tools is not installed. | Rtree (`tools_mill_optimization_type` = `R`) |
 | **Search time** (Advanced) | The time that MetaHeuristic and Basic may use to optimize the path, in seconds. 0 means 3 seconds. Shown only for MetaHeuristic and Basic. | 3 s (`tools_mill_search_time`) |
 
@@ -195,6 +196,7 @@ A preprocessor whose name contains "toolchange_probe" shows the probe fields.
 - [Geometry Object](Geometry-Object) and [Excellon Object](Excellon-Object) - the source objects.
 - [CNCJob Object](CNCJob-Object) - the result of this plugin.
 - [Preprocessors](Preprocessors) - the G-code output for your machine.
+- [Automatic Tool Changer](Automatic-Tool-Changer) - fixed T numbers for a machine with an ATC.
 - [Tools Database](Tools-Database) - the source of **Search and Add** and **Pick from DB**.
 - [Path Optimization](Path-Optimization) - more on the path order.
 - [Tcl Command Reference](Tcl-Command-Reference) - the scripting commands **milldrills** and **millslots**.

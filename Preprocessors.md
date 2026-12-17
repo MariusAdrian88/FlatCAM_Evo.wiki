@@ -58,6 +58,21 @@ The `Paste_` preprocessors use the solder paste method set (`AppPreProcTools`), 
 
 The **Helical** cut method of the [Milling](Milling) plugin needs a coordinated X Y Z move. It works with 29 of the 43 preprocessors, and the job must use absolute coordinates (G90). The other 14 refuse it with a message: `default_laser`, `GRBL_laser`, `GRBL_laser_z`, `grblHAL_laser`, `grblHAL_laser_z`, `grbl_laser_eleks_drd`, `Marlin_laser_FAN_pin`, `Marlin_laser_Spindle_pin`, `Marlin_laser_z`, `hpgl`, `Check_points`, `Paste_1`, `Paste_GRBL` and `Paste_Marlin`. A preprocessor that you add yourself refuses it too, until it has a `linear_xyz_code` method.
 
+### Automatic tool changer (ATC)
+
+With the **ATC** option on (Preferences > CNC-JOB), the T number of each tool is its **ATC Tool** number. The tool change block is changed only when it is an automatic change. See [Automatic Tool Changer](Automatic-Tool-Changer) for the details.
+
+| Tool change block of the preprocessor | What ATC does | Preprocessors |
+|---|---|---|
+| `M6` (or `M06`) and then an `M0` (or `M00`) pause | The T number changes. The keyword `ATC` goes into the tool change comment. The pause after M6 is removed. | `default`, `Berta_CNC`, `FluidNC`, `GRBL_11`, `ISEL_CNC`, `Line_xyz`, `Mach3`, `Mach4`, `PlanetCNC`, `UCCNC` |
+| `M6` with no pause after it | The T number changes. The keyword `ATC` goes into the comment. | `grblHAL`, `LinuxCNC` |
+| `GETTOOL n` (ISEL ICP) | The number after `GETTOOL` changes. The keyword `ATC` goes into the comment. | `ISEL_ICP_CNC` |
+| `M6` and a probe move (`G31` or `G38.2` to `G38.5`) | The T number changes. The keyword `ATC` goes into the comment. All pauses stay: the operator must connect the probe. | `Toolchange_Probe_MACH3` |
+| No M6: a manual change | Only the tool number in the text changes. The pause stays. No keyword. | `Default_no_M6`, `GRBL_11_no_M6`, `grblHAL_no_M6`, `Toolchange_Manual`, `Check_points`, `Marlin`, `Repetier`, `NCCAD9`, `Buildbotics`, `Fanuc`, `Haas`, `Heidenhain_ISO`, `Sinumerik`, `TinyG` |
+| No tool change block | The tool change is not changed. The header lists the tools by their ATC numbers (in the preprocessors that write a tool list). `hpgl` selects the pen with the ATC number (`SP6;`). | The laser preprocessors, `Roland_MDX_20`, `Roland_MDX_540`, `hpgl` |
+
+The `Paste_` preprocessors are not affected: the Solder Paste tool does not use ATC. A preprocessor that you write yourself works with ATC without an edit: the application changes the text that `toolchange_code(p)` returns. Write `M6` (or `GETTOOL`) in the tool change block for an automatic change, and a comment that the keyword can go into.
+
 ### How to choose
 
 - Use the name of your controller or firmware: GRBL, Marlin, Repetier, MACH3, ISEL, Roland.
@@ -133,7 +148,7 @@ These are the values the job gives to the preprocessor. Use them as `p.name` or 
 | `p.z_feedrate` | Z feedrate. |
 | `p.spindlespeed`, `p.spindledir` | Spindle speed and direction (`CW` or `CCW`). |
 | `p.dwelltime` | Dwell time in seconds. |
-| `p.tool`, `p.toolC` | The tool number and the tool diameter. |
+| `p.tool`, `p.toolC` | The tool number and the tool diameter. With **ATC** on, `p.tool` is the ATC number of the tool. |
 | `p.is_first_tool` | True for the first tool of the job. |
 | `p.toolchange` | True when the tool change is on. |
 | `p.f_plunge` | True when the plunge is a fast move (G00). |
@@ -164,6 +179,7 @@ Load a small job, export the G-code and check the output. Start with a simple Ge
 - [Milling](Milling)
 - [Drilling](Drilling)
 - [Solder Paste](Solder-Paste)
+- [Automatic Tool Changer](Automatic-Tool-Changer)
 - [Exporting Files](Exporting-Files)
 - [CNCJob Object](CNCJob-Object)
 - [Preferences CNCJob](Preferences-CNCJob)

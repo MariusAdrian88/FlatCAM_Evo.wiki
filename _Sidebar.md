@@ -74,6 +74,7 @@
 **Advanced**
 - [Tools Database](Tools-Database)
 - [Machine Profiles](Machine-Profiles)
+- [Automatic Tool Changer](Automatic-Tool-Changer)
 - [Preprocessors](Preprocessors)
 - [Path Optimization](Path-Optimization)
 - [Tcl Scripting](Tcl-Scripting)

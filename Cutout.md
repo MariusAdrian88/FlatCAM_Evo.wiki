@@ -36,7 +36,7 @@ Cutout creates a Geometry object with the toolpaths that cut a PCB out of the su
 |---|---|---|
 | **Tool Dia** | The diameter of the tool that cuts out the PCB. | 2.4 (`tools_cutout_tooldia`) |
 | **Search and Add** | Adds a tool with the diameter of **Tool Dia** to the tool table. A background search in the [Tools Database](Tools-Database) looks for a matching tool. If nothing is found, a default tool is added. Hidden in Beginner Mode. | - |
-| **Pick from DB** | Opens the [Tools Database](Tools-Database) and adds the tool you select. Hidden in Beginner Mode. | - |
+| **Pick from DB** | Opens the [Tools Database](Tools-Database) and adds the tool you select. Hidden in Beginner Mode. The tool keeps the **ATC Tool** number of the database tool. This plugin has no **ATC Tool** field: the number goes to the Geometry object and shows in [Milling](Milling). If the cut uses another diameter than the database tool, the number is 0. See [Automatic Tool Changer](Automatic-Tool-Changer). | - |
 
 ### Parameters
 

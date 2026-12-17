@@ -333,6 +333,12 @@ Settings of the [Film](Film) plugin. Source file: `ToolsFilmPrefGroupUI.py`.
 | Page Orientation | Can be: - Portrait - Landscape | `'p'` | Portrait = `p`; Landscape = `l` | `tools_film_orientation` |
 | Page Size | A selection of standard ISO 216 page sizes. | `'A4'` | List | `tools_film_pagesize` |
 | PNG DPI | Default value is 300 DPI, the usual resolution for print. Change this value to scale the PNG file. | `300` | Number 0 to 100000 | `tools_film_png_dpi` |
+| Pin Markers | Add 4 alignment marks (a ring with a cross) outside the box. The plugin shows the section only in Advanced mode. | `False` | On or off | `tools_film_markers_cb` |
+| Margin | Distance from the box bounds to the mark centers. | `1.0` | Number 0 to 10000 | `tools_film_markers_margin` |
+| Location | TB = Top-Bottom, LR = Left-Right. | `'TB'` | List: `TB`, `LR` | `tools_film_markers_location` |
+| Thickness | Thickness of the ring. The cross lines have half of it. | `0.15` | Number 0 to 10000 | `tools_film_markers_thickness` |
+| Diameter | Inner diameter of the ring. The thickness is not included. | `0.8` | Number 0 to 10000 | `tools_film_markers_diameter` |
+| Excellon | Also make an Excellon object with a drill of the Diameter in the center of each mark. | `False` | On or off | `tools_film_markers_excellon` |
 
 
 ### Panelize Plugin

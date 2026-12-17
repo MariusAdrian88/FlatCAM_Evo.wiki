@@ -46,6 +46,7 @@ The `data` dictionary holds these fields:
 |---|---|---|
 | `tool_target` | 0 to 6 | The operation: 0 **General**, 1 **Milling**, 2 **Drilling**, 3 **Isolation**, 4 **Paint**, 5 **NCC**, 6 **Cutout**. |
 | `tol_min`, `tol_max` | number | The diameter tolerance range. `0 <= tol_min <= tol_max`. Used when no exact diameter matches. |
+| `atc_tool_number` | 0 to 9999 | The T number of the cutter in the automatic tool changer. 0 or no field = automatic. The panel field is **ATC Tool**, below the tolerance fields. It is shown only when **ATC** is on in Preferences > CNC-JOB. See [Automatic Tool Changer](Automatic-Tool-Changer). |
 | `tools_mill_tool_shape` | 0 to 6 | The shape (C1 to L, as in the table). |
 | `tools_mill_job_type` | 0 to 3 | The job type: 0 **Roughing**, 1 **Finishing**, 2 **Isolation**, 3 **Polishing**. |
 | `tools_mill_offset_type` | 0 to 3 | The offset: 0 **Path**, 1 **In**, 2 **Out**, 3 **Custom**. |
@@ -83,6 +84,7 @@ The factory values are in `defaults.py`. Examples: `tools_mill_cutz` (Cut Z, -2.
 - A tool library keeps the units in which it was made. The Tools Database shows and saves a library in its own units. When you add a tool from a library in other units to a project, the tool is converted to the project units. A legacy library that stores its units migrates with its own units, not with the **Units** preference.
 - Saves and exports use database format version 2. Older releases reject a version 2 file, also when the units match. The current version reads older libraries. A legacy SQLite library stays unchanged until you save it.
 - A tool with an invalid segment length is kept with segment length 0. A warning names the tool.
+- A tool with an invalid `atc_tool_number` (not a whole number from 0 to 9999) is kept with the number 0 (automatic). A warning names the tool. A record without the field stays as it is.
 
 ### Import and export
 
@@ -94,7 +96,7 @@ The factory values are in `defaults.py`. Examples: `tools_mill_cutz` (Cut Z, -2.
 ### Adding and copying
 
 - **Add to DB** creates a tool. Its defaults are the defaults of the selected operation. Its diameter is the first value of **Tools Dia** in the Milling preferences.
-- **Copy from DB** copies the selected tools into the library.
+- **Copy from DB** copies the selected tools into the library. The copy is another cutter: its **ATC Tool** number is 0.
 - **Delete from DB** removes the selected tools from the library. Click **Save** to keep the removal.
 
 ### Use in plugins
@@ -102,6 +104,7 @@ The factory values are in `defaults.py`. Examples: `tools_mill_cutz` (Cut Z, -2.
 - A plugin (Milling, Isolation, NCC, Paint, Cutout, Drilling) starts the library with **Add from DB**. When you click **Add selected tools**, each selected tool is checked. Only tools for the plugin's operation (or **General** tools) can be added.
 - The plugin receives the tool data with the prefixes of its operation only.
 - A plugin that looks up a tool by diameter uses the same rule: an exact diameter match wins. Otherwise a tolerance range (`tol_min` to `tol_max`) is used. A record for the specific operation wins over a **General** record. If more than one record is equally suitable, the result is not used.
+- The **ATC Tool** number goes with the tool to the plugin. It is a copy: a later change in the library does not change the tools that are already in a project. See [Automatic Tool Changer](Automatic-Tool-Changer#tools-database).
 
 ### Limits
 
@@ -117,6 +120,7 @@ The factory values are in `defaults.py`. Examples: `tools_mill_cutz` (Cut Z, -2.
 - [Non-Copper Clearing](Non-Copper-Clearing)
 - [Paint](Paint)
 - [Cutout](Cutout)
+- [Automatic Tool Changer](Automatic-Tool-Changer)
 - [Path Optimization](Path-Optimization)
 - [Preferences Overview](Preferences-Overview)
 - [Preferences Geometry](Preferences-Geometry)

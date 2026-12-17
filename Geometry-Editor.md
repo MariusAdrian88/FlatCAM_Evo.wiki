@@ -274,6 +274,7 @@ See [Keyboard Shortcuts](Keyboard-Shortcuts) for the full list. Keys for the edi
 - **No** exits the editor without saving.
 - **Cancel** closes the dialog. The dialog shows it for Geometry objects.
 - Esc cancels the current action.
+- A tool with a new diameter gets the **ATC Tool** number 0. See [Automatic Tool Changer](Automatic-Tool-Changer).
 
 ### Undo and history
 

@@ -32,6 +32,7 @@ This group controls the plot of a CNC Job object, the number format of the G-Cod
 | Feedrate | The number of decimals to be used for the Feedrate parameter in CNC code (GCODE, etc.) | `2` | Number 0 to 9 | `cncjob_fr_decimals` |
 | Coordinates type | Hidden in this version. The type of coordinates in the G-code: Absolute (G90) uses the origin x=0, y=0 as the reference. Incremental (G91) uses the previous position. | `"G90"` | Absolute = `G90`; Incremental = `G91` | `cncjob_coords_type` |
 | Force Windows style line-ending | When checked will force a Windows style line-ending (\r\n) on non-Windows OS's. | `False` | On or off | `cncjob_line_ending` |
+| ATC | The machine has an automatic tool changer (ATC). The tools use their **ATC Tool** numbers as T numbers, and the pause (M0) after the M6 tool change is removed from the G-code. **Warning:** do not enable it for a machine without an automatic tool changer. Click **Apply** or **Save**: only then the **ATC Tool** fields appear in the open plugins. See [Automatic Tool Changer](Automatic-Tool-Changer). | `False` | On or off | `cncjob_atc` |
 | Outline | Set the travel line color for plotted objects. | `'#B5AB3A4C'` | Color | `cncjob_travel_line` |
 | Fill | Set the fill color for plotted objects. First 6 digits are the color and the last 2 digits are for alpha (transparency) level. | `'#F0E24D4C'` | Color | `cncjob_travel_fill` |
 | Alpha | Set the fill transparency for plotted objects. The value is written to the last 2 digits of the travel **Outline** and **Fill** colors. | `76` | Number 0 to 255 | `cncjob_travel_fill`, `cncjob_travel_line` |
@@ -96,10 +97,12 @@ For the pre-processors, see [Preprocessors](Preprocessors).
 
 - The **Coordinates** and **Feedrate** values set the number of decimals in the G-Code. They do not change the geometry.
 - **Force Windows style line-ending** writes `\r\n` line endings on other operating systems.
+- **ATC** is an application setting. It is not saved in the project. With **ATC** off, the G-code is the same as before the option existed. See [Automatic Tool Changer](Automatic-Tool-Changer).
 
 ## See also
 
 - [CNCJob Object](CNCJob-Object)
+- [Automatic Tool Changer](Automatic-Tool-Changer)
 - [Preprocessors](Preprocessors)
 - [Path Optimization](Path-Optimization)
 - [Preferences Overview](Preferences-Overview)

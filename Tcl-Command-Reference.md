@@ -1551,7 +1551,7 @@ join_gerber grb_name_1 "grb name_2"
 
 Class `TclCommandJoinExcellon` · Source `tclCommands/TclCommandJoinExcellon.py`
 
-Merges the drills of two or more Excellon objects into a new Excellon object. The Excellon objects are given as names after the command. The command does not delete the source objects.
+Merges the drills of two or more Excellon objects into a new Excellon object. The Excellon objects are given as names after the command. The command does not delete the source objects. With the `cncjob_atc` option on, tools with different ATC tool numbers stay separate. With it off, equal tools can merge and one number is lost. See [Automatic Tool Changer](Automatic-Tool-Changer#merge-and-join).
 
 **Aliases:** `join_excellon`, `join_excellons`
 
@@ -1573,7 +1573,7 @@ join_excellon exc_name_1 "exc name_2"
 
 Class `TclCommandJoinGeometry` · Source `tclCommands/TclCommandJoinGeometry.py`
 
-Merges two or more Geometry objects into a new Geometry object. The Geometry objects are given as names after the command. All of them must be MultiGeo, or all must be SingleGeo. The new object has the same type. The command uses the `geometry_merge_fuse_tools` preference. The command does not delete the source objects.
+Merges two or more Geometry objects into a new Geometry object. The Geometry objects are given as names after the command. All of them must be MultiGeo, or all must be SingleGeo. The new object has the same type. The command uses the `geometry_merge_fuse_tools` preference. With the `cncjob_atc` option on, tools with different ATC tool numbers are not fused. The command does not delete the source objects. See [Automatic Tool Changer](Automatic-Tool-Changer#merge-and-join).
 
 **Aliases:** `join_geometries`, `join_geometry`
 
@@ -1663,7 +1663,7 @@ ncr name -margin 0.1 -rounded True -outname name_ncr
 
 Class `TclCommandCncjob` · Source `tclCommands/TclCommandCncjob.py`
 
-Creates a CNCJob object from a Geometry object. The command also accepts an Excellon object. It mills the holes with the Milling plugin logic. Options that you do not give keep the stored settings of the object or tool.
+Creates a CNCJob object from a Geometry object. The command also accepts an Excellon object. It mills the holes with the Milling plugin logic. Options that you do not give keep the stored settings of the object or tool. With the `cncjob_atc` option on, the T numbers are the ATC tool numbers of the tools (`atc_tool_number`). The command has no option for the number. See [Automatic Tool Changer](Automatic-Tool-Changer).
 
 **Aliases:** `cncjob`
 
@@ -1723,7 +1723,7 @@ cncjob geo_name -dpp -toolchangez -dwelltime -extracut_length -startz -spindlesp
 
 Class `TclCommandDrillcncjob` · Source `tclCommands/TclCommandDrillcncjob.py`
 
-Generates a Drill CNC Job from an Excellon object. You select the tools with -drilled_dias. You can add more Excellon objects with -objects. Options that you do not give keep the stored settings of each tool.
+Generates a Drill CNC Job from an Excellon object. You select the tools with -drilled_dias. You can add more Excellon objects with -objects. Options that you do not give keep the stored settings of each tool. With the `cncjob_atc` option on, the T numbers are the ATC tool numbers of the tools, and tools with different numbers are not merged. See [Automatic Tool Changer](Automatic-Tool-Changer).
 
 **Aliases:** `drillcncjob`
 
@@ -2133,7 +2133,10 @@ Sets the value of one system variable in the running session. The command conver
 
 ```tcl
 set_sys global_gridx 1.0
+set_sys cncjob_atc true
 ```
+
+`set_sys cncjob_atc true` turns on the automatic tool changer option for the session. See [Automatic Tool Changer](Automatic-Tool-Changer#tcl).
 
 ### `list_sys`
 
