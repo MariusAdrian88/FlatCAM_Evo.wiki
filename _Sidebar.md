@@ -65,6 +65,7 @@
 - [PCB Wizard](PCB-Wizard)
 - [Report](Report)
 - [Tcl Shell](Tcl-Shell)
+- [Automation](Automation)
 
 **Machine control (in development)**
 - [G-code Sender](GCode-Sender)

@@ -57,6 +57,7 @@ The **Languages** list and the **Apply Language** button are in this group. Sele
 | Bottom Margin | Distance between text body and the bottom of the PDF file. | `10.0` | Number 0.0 to 10000.0 | `global_tpdf_bmargin` |
 | Left Margin | Distance between text body and the left of the PDF file. | `20.0` | Number 0.0 to 10000.0 | `global_tpdf_lmargin` |
 | Right Margin | Distance between text body and the right of the PDF file. | `20.0` | Number 0.0 to 10000.0 | `global_tpdf_rmargin` |
+| AI working instructions | Your notes for an AI client. It gets them with the FlatCAM status, at most 1000 characters. Leave empty to send nothing. See [Automation](Automation). | Empty | Text | `global_automation_ai_instructions` |
 
 The **Top Margin**, **Bottom Margin**, **Left Margin** and **Right Margin** rows set the page margins of the PDF files that the Code Editor and the Document objects save.
 

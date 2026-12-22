@@ -21,7 +21,7 @@ FlatCAM Evo continues [FlatCAM](http://flatcam.org) by Juan Pablo Caram. It has 
 | General 2D CAM | Mills or engraves any 2D shape from DXF, SVG, PDF, HPGL2 or images. See [Importing Files](Importing-Files). |
 | Laser | Makes G-code for laser machines with laser preprocessors. See [Preprocessors](Preprocessors). |
 | Machine control | Sends G-code to the machine and measures the board height (in development). See [G-code Sender](GCode-Sender). |
-| Automation | Runs Tcl scripts and works without a window. See [Tcl Scripting](Tcl-Scripting). |
+| Automation | Runs Tcl scripts and works without a window. An AI client can work in the open window. See [Tcl Scripting](Tcl-Scripting) and [Automation](Automation). |
 
 ## How it works in 4 steps
 
@@ -50,7 +50,7 @@ FlatCAM Evo continues [FlatCAM](http://flatcam.org) by Juan Pablo Caram. It has 
 - **Objects:** [Overview](Objects-Overview) · [Gerber](Gerber-Object) · [Excellon](Excellon-Object) · [Geometry](Geometry-Object) · [CNCJob](CNCJob-Object) · [Script](Script-Object) · [Document](Document-Object) · [Object Operations](Object-Operations)
 - **Editors:** [Gerber Editor](Gerber-Editor) · [Geometry Editor](Geometry-Editor) · [Excellon Editor](Excellon-Editor) · [G-code Editor](GCode-Editor)
 - **PCB operations:** [Isolation Routing](Isolation-Routing) · [Non-Copper Clearing](Non-Copper-Clearing) · [Paint](Paint) · [Cutout](Cutout) · [Drilling](Drilling) · [Milling](Milling) · [Follow](Follow) · [Double-Sided](Double-Sided) · [Solder Paste](Solder-Paste) · [Film](Film) · [Panelize](Panelize) · [Copper Thieving](Copper-Thieving) · [Fiducials](Fiducials) · [Markers](Markers) · [Punch Gerber](Punch-Gerber) · [Invert Gerber](Invert-Gerber) · [Etch Compensation](Etch-Compensation) · [Extract](Extract) · [Milled Check](Milled-Check) · [Rules Check](Rules-Check) · [QR Code](QRCode)
-- **Utility plugins:** [Align Objects](Align-Objects) · [Calculators](Calculators) · [Distance](Distance) · [Object Distance](Object-Distance) · [Optimal](Optimal) · [Move](Move) · [Transform](Transform) · [Subtract](Subtract) · [Image Import](Image-Import) · [PDF Import](PDF-Import) · [PCB Wizard](PCB-Wizard) · [Report](Report) · [Tcl Shell](Tcl-Shell)
+- **Utility plugins:** [Align Objects](Align-Objects) · [Calculators](Calculators) · [Distance](Distance) · [Object Distance](Object-Distance) · [Optimal](Optimal) · [Move](Move) · [Transform](Transform) · [Subtract](Subtract) · [Image Import](Image-Import) · [PDF Import](PDF-Import) · [PCB Wizard](PCB-Wizard) · [Report](Report) · [Tcl Shell](Tcl-Shell) · [Automation](Automation)
 - **Machine control (in development):** [G-code Sender](GCode-Sender) · [Levelling](Levelling) · [E-Cut](E-Cut)
 - **Advanced:** [Tools Database](Tools-Database) · [Machine Profiles](Machine-Profiles) · [Automatic Tool Changer](Automatic-Tool-Changer) · [Preprocessors](Preprocessors) · [Path Optimization](Path-Optimization) · [Tcl Scripting](Tcl-Scripting) · [Tcl Command Reference](Tcl-Command-Reference) · [Developer Guide](Developer-Guide) · [Translating](Translating)
 - **Preferences:** [Overview](Preferences-Overview) · [General](Preferences-General) · [Gerber](Preferences-Gerber) · [Excellon](Preferences-Excellon) · [Geometry](Preferences-Geometry) · [CNCJob](Preferences-CNCJob) · [Plugins](Preferences-Plugins) · [Utilities](Preferences-Utilities)
