@@ -1,5 +1,7 @@
 Automation lets an AI client work in the open FlatCAM window. The connection uses MCP (Model Context Protocol). You decide what the client can do, and FlatCAM asks you before an important action.
 
+> **Experimental:** This tool is new. Check the result of an AI client before you use it, above all the G-code before you cut. Machine control has not been tested on a real machine yet: stay at the machine and keep the emergency stop in reach.
+
 ## Where to find it
 
 - Menu: **Plugins** > **Automation**.
